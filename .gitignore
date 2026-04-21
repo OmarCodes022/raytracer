@@ -1,0 +1,9 @@
+
+# ide
+.vscode
+
+# bin
+raytracer
+
+# obj
+*.o
