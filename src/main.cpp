@@ -5,8 +5,8 @@
 ** main
 */
 
-#include "Math/Point3D.hpp"
-#include "Math/Vector3D.hpp"
+#include "Math.hpp"
+#include "RayTracer.hpp"
 #include "iostream"
 
 int main()
