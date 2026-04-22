@@ -21,5 +21,5 @@ Ray rayForPixel(int x, int y) const
     double screenY = 1.0 - 2.0 * (y + 0.5) / height;
 
     Math::Vector3D direction(screenX, screenY, 1.0);
-    RayTracer::Ray ray(position, direction);    
+    return Ray(position, direction);
 }
