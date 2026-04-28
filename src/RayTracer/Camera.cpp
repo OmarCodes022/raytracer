@@ -7,22 +7,16 @@
 
 #include "Camera.hpp"
 
-Camera::Camera(const Math::Point3D &position, int width, int height, double fov)
-    : position(position)
-    , width(width)
-    , height(height)
-    , fov(fov)
+RayTracer::Camera::Camera()
+    : origin(0, 0, 0)
+    , screen(Math::Point3D(-1, -1, -1), Math::Vector3D(2, 0, 0), Math::Vector3D(0, 2, 0))
 {
 }
 
-// ray.origin = camera.position
-// ray.direction = pixel_position_on_virtual_screen - camera.position
-Ray rayForPixel(int x, int y) const
+RayTracer::Ray RayTracer::Camera::ray(double u, double v) const
 {
-    // +0.5 to hit the center of the pixel
-    double screenX = (2.0 * (x + 0.5) / width - 1.0);
-    double screenY = 1.0 - 2.0 * (y + 0.5) / height;
-
-    Math::Vector3D direction(screenX, screenY, 1.0);
-    return Ray(position, direction);
+    Math::Point3D target = screen.pointAt(u, v);
+    Math::Vector3D direction = target - origin;
+    
+    return Ray(origin, direction);
 }

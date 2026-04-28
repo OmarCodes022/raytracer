@@ -6,24 +6,23 @@
 */
 
 #pragma once
-
 #include "Math.hpp"
 #include "Ray.hpp"
+#include "Rectangle3D.hpp"
 
 namespace RayTracer {
 
     class Camera {
-
     public:
-        Math::Point3D position;
-        int width;
-        int height;
-        double fov;
+        Math::Point3D origin;
+        Rectangle3D screen;
 
-        Camera() = default;
-        Camera(const Math::Point3D &position, int width, int height, double fov);
+        Camera();
+        Camera(const Camera &other) = default;
+        Camera &operator=(const Camera &other) = default;
         ~Camera() = default;
 
-        Ray rayForPixel(int x, int y) const;
+        Ray ray(double u, double v) const;
     };
+
 }

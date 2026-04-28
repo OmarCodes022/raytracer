@@ -24,8 +24,7 @@ double Math::Vector3D::length() const
 
 double Math::Vector3D::dot(const Vector3D &b) const
 {
-    int dotV = (x * b.x) + (y * b.y) + (z * b.z);
-    return dotV;
+    return x * b.x + y * b.y + z * b.z;
 }
 
 Math::Vector3D Math::Vector3D::operator+(const Vector3D &other) const
