@@ -2,20 +2,19 @@
 ** EPITECH PROJECT, 2026
 ** raytracer
 ** File description:
-** DirectionalLight
+** AmbientLight
 */
 
 #pragma once
-#include "ILight.hpp"
+#include "../ILight.hpp"
 
 namespace RayTracer {
 
-    class DirectionalLight : public ILight {
+    class AmbientLight : public ILight {
     public:
-        Math::Vector3D direction;
         double intensity;
 
-        DirectionalLight(const Math::Vector3D &direction, double intensity);
+        AmbientLight(double intensity);
         Math::Color computeLight(
             const Math::Point3D &hitPoint,
             const Math::Vector3D &normal,

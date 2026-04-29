@@ -8,14 +8,13 @@
 #pragma once
 #include "Math.hpp"
 #include "Ray.hpp"
-#include "Rectangle3D.hpp"
 
 namespace RayTracer {
 
     class Camera {
     public:
         Math::Point3D origin;
-        Rectangle3D screen;
+        Math::Rectangle3D screen;
         int width;
         int height;
 

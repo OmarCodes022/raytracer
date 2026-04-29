@@ -9,9 +9,9 @@
 #include <vector>
 #include <ostream>
 #include "Camera.hpp"
-#include "Sphere.hpp"
-#include "AmbientLight.hpp"
-#include "DirectionalLight.hpp"
+#include "Primitives/Sphere.hpp"
+#include "Lights/AmbientLight.hpp"
+#include "Lights/DirectionalLight.hpp"
 
 namespace RayTracer {
 

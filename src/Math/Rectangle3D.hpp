@@ -8,7 +8,7 @@
 #pragma once
 #include "Math.hpp"
 
-namespace RayTracer {
+namespace Math {
 
     class Rectangle3D {
     public:
