@@ -7,7 +7,7 @@
 
 #include "SceneParser.hpp"
 #include <stdexcept>
-#include <vector>
+#include <memory>
 
 double Parser::SceneParser::getDouble(const libconfig::Setting &s, const char *key, double def)
 {
@@ -71,79 +71,74 @@ RayTracer::Camera Parser::SceneParser::parseCamera() const
         cam.origin = Math::Point3D(getDouble(pos, "x"), getDouble(pos, "y"), getDouble(pos, "z"));
     }
 
-    if (camera.exists("position")) {
-        const libconfig::Setting &pos = camera["position"];
-        cam.origin = Math::Point3D(getDouble(pos, "x"), getDouble(pos, "y"), getDouble(pos, "z"));
-    }
-
     return cam;
 }
 
-std::vector<RayTracer::Sphere> Parser::SceneParser::parseSpheres() const
+std::vector<std::unique_ptr<RayTracer::IPrimitive>> Parser::SceneParser::parsePrimitives() const
 {
-    std::vector<RayTracer::Sphere> spheres;
+    std::vector<std::unique_ptr<RayTracer::IPrimitive>> primitives;
 
     const libconfig::Setting &root = _cfg.getRoot();
     if (!root.exists("primitives"))
-        return spheres;
+        return primitives;
 
-    const libconfig::Setting &primitives = root["primitives"];
-    if (!primitives.exists("spheres"))
-        return spheres;
+    const libconfig::Setting &primNode = root["primitives"];
 
-    const libconfig::Setting &list = primitives["spheres"];
-    for (int i = 0; i < list.getLength(); i++) {
-        const libconfig::Setting &s = list[i];
-        std::string ctx = "spheres[" + std::to_string(i) + "]";
-        require(s, "r",     ctx.c_str());
-        require(s, "color", ctx.c_str());
-        require(s["color"], "r", (ctx + ".color").c_str());
-        require(s["color"], "g", (ctx + ".color").c_str());
-        require(s["color"], "b", (ctx + ".color").c_str());
+    if (primNode.exists("spheres")) {
+        const libconfig::Setting &list = primNode["spheres"];
+        for (int i = 0; i < list.getLength(); i++) {
+            const libconfig::Setting &s = list[i];
+            std::string ctx = "spheres[" + std::to_string(i) + "]";
+            require(s, "r",     ctx.c_str());
+            require(s, "color", ctx.c_str());
+            require(s["color"], "r", (ctx + ".color").c_str());
+            require(s["color"], "g", (ctx + ".color").c_str());
+            require(s["color"], "b", (ctx + ".color").c_str());
 
-        double x = getDouble(s, "x");
-        double y = getDouble(s, "y");
-        double z = getDouble(s, "z");
-        double r = getDouble(s, "r");
-        int cr = getInt(s["color"], "r");
-        int cg = getInt(s["color"], "g");
-        int cb = getInt(s["color"], "b");
-        spheres.emplace_back(Math::Point3D(x, y, z), r, Math::Color(cr, cg, cb));
+            double x  = getDouble(s, "x");
+            double y  = getDouble(s, "y");
+            double z  = getDouble(s, "z");
+            double r  = getDouble(s, "r");
+            int    cr = getInt(s["color"], "r");
+            int    cg = getInt(s["color"], "g");
+            int    cb = getInt(s["color"], "b");
+            primitives.push_back(
+                std::make_unique<RayTracer::Sphere>(Math::Point3D(x, y, z), r, Math::Color(cr, cg, cb))
+            );
+        }
     }
-    return spheres;
+
+    return primitives;
 }
 
-RayTracer::AmbientLight Parser::SceneParser::parseAmbientLight() const
+std::vector<std::unique_ptr<RayTracer::ILight>> Parser::SceneParser::parseLights() const
 {
-    double intensity = 0.0;
-
-    const libconfig::Setting &root = _cfg.getRoot();
-    if (root.exists("lights"))
-        intensity = getDouble(root["lights"], "ambient");
-
-    return RayTracer::AmbientLight(intensity);
-}
-
-std::vector<RayTracer::DirectionalLight> Parser::SceneParser::parseDirectionalLights() const
-{
-    std::vector<RayTracer::DirectionalLight> lights;
+    std::vector<std::unique_ptr<RayTracer::ILight>> lights;
 
     const libconfig::Setting &root = _cfg.getRoot();
     if (!root.exists("lights"))
         return lights;
 
     const libconfig::Setting &lightsNode = root["lights"];
-    if (!lightsNode.exists("directional"))
-        return lights;
 
-    const libconfig::Setting &list = lightsNode["directional"];
-    for (int i = 0; i < list.getLength(); i++) {
-        const libconfig::Setting &d = list[i];
-        double x         = getDouble(d, "x");
-        double y         = getDouble(d, "y");
-        double z         = getDouble(d, "z", -1.0);
-        double intensity = getDouble(d, "intensity", 1.0);
-        lights.emplace_back(Math::Vector3D(x, y, z), intensity);
+    if (lightsNode.exists("ambient")) {
+        double intensity = getDouble(lightsNode, "ambient");
+        lights.push_back(std::make_unique<RayTracer::AmbientLight>(intensity));
     }
+
+    if (lightsNode.exists("directional")) {
+        const libconfig::Setting &list = lightsNode["directional"];
+        for (int i = 0; i < list.getLength(); i++) {
+            const libconfig::Setting &d = list[i];
+            double x         = getDouble(d, "x");
+            double y         = getDouble(d, "y");
+            double z         = getDouble(d, "z", -1.0);
+            double intensity = getDouble(d, "intensity", 1.0);
+            lights.push_back(
+                std::make_unique<RayTracer::DirectionalLight>(Math::Vector3D(x, y, z), intensity)
+            );
+        }
+    }
+
     return lights;
 }

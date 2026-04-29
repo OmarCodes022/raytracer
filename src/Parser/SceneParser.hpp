@@ -8,6 +8,7 @@
 #pragma once
 #include <string>
 #include <vector>
+#include <memory>
 #include <libconfig.h++>
 #include "RayTracer.hpp"
 
@@ -17,10 +18,9 @@ namespace Parser {
     public:
         explicit SceneParser(const std::string &filename);
 
-        RayTracer::Camera                        parseCamera()           const;
-        std::vector<RayTracer::Sphere>           parseSpheres()          const;
-        RayTracer::AmbientLight                  parseAmbientLight()     const;
-        std::vector<RayTracer::DirectionalLight> parseDirectionalLights() const;
+        RayTracer::Camera parseCamera() const;
+        std::vector<std::unique_ptr<RayTracer::IPrimitive>> parsePrimitives() const;
+        std::vector<std::unique_ptr<RayTracer::ILight>>     parseLights()     const;
 
     private:
         libconfig::Config _cfg;

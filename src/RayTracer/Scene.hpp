@@ -7,22 +7,21 @@
 
 #pragma once
 #include <vector>
+#include <memory>
 #include <ostream>
 #include "Camera.hpp"
-#include "Primitives/Sphere.hpp"
-#include "Lights/AmbientLight.hpp"
-#include "Lights/DirectionalLight.hpp"
+#include "IPrimitive.hpp"
+#include "ILight.hpp"
 
 namespace RayTracer {
 
     class Scene {
     public:
         Camera cam;
-        std::vector<Sphere> spheres;
-        AmbientLight ambient;
-        std::vector<DirectionalLight> directionals;
+        std::vector<std::unique_ptr<IPrimitive>> primitives;
+        std::vector<std::unique_ptr<ILight>>     lights;
 
-        Scene();
+        Scene() = default;
 
         void render(std::ostream &out) const;
     };

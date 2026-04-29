@@ -30,10 +30,9 @@ int main(int argc, char *argv[])
     try {
         Parser::SceneParser parser(argv[1]);
         RayTracer::Scene scene;
-        scene.cam         = parser.parseCamera();
-        scene.spheres     = parser.parseSpheres();
-        scene.ambient     = parser.parseAmbientLight();
-        scene.directionals = parser.parseDirectionalLights();
+        scene.cam        = parser.parseCamera();
+        scene.primitives = parser.parsePrimitives();
+        scene.lights     = parser.parseLights();
         scene.render(std::cout);
     } catch (const std::exception &e) {
         std::cerr << "Error: " << e.what() << "\n";

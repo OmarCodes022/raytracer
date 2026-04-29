@@ -6,13 +6,6 @@
 */
 
 #include "Scene.hpp"
-#include <optional>
-#include <iostream>
-
-RayTracer::Scene::Scene()
-    : ambient(0.0)
-{
-}
 
 void RayTracer::Scene::render(std::ostream &out) const
 {
@@ -23,16 +16,16 @@ void RayTracer::Scene::render(std::ostream &out) const
             Ray r = cam.rayForPixel(i, j);
 
             std::optional<HitRecord> closest;
-            for (const auto &sphere : spheres) {
-                auto hit = sphere.hits(r);
+            for (const auto &primitive : primitives) {
+                auto hit = primitive->hits(r);
                 if (hit && (!closest || hit->t < closest->t))
                     closest = hit;
             }
 
             if (closest) {
-                Math::Color lit = ambient.computeLight(closest->point, closest->normal, closest->color);
-                for (const auto &light : directionals)
-                    lit += light.computeLight(closest->point, closest->normal, closest->color);
+                Math::Color lit(0, 0, 0);
+                for (const auto &light : lights)
+                    lit += light->computeLight(closest->point, closest->normal, closest->color);
                 lit.write(out);
             } else {
                 Math::Color(20, 20, 40).write(out);

@@ -16,6 +16,7 @@ namespace RayTracer {
         double intensity;
 
         DirectionalLight(const Math::Vector3D &direction, double intensity);
+
         Math::Color computeLight(
             const Math::Point3D &hitPoint,
             const Math::Vector3D &normal,
