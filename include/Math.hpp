@@ -8,3 +8,4 @@
 #pragma once
 #include "../src/Math/Point3D.hpp"
 #include "../src/Math/Vector3D.hpp"
+#include "../src/Math/Color.hpp"

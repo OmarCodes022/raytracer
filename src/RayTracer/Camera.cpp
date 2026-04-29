@@ -10,7 +10,16 @@
 RayTracer::Camera::Camera()
     : origin(0, 0, 0)
     , screen(Math::Point3D(-1, -1, -1), Math::Vector3D(2, 0, 0), Math::Vector3D(0, 2, 0))
+    , width(400)
+    , height(400)
 {
+}
+
+RayTracer::Ray RayTracer::Camera::rayForPixel(int i, int j) const
+{
+    double u = double(i) / (width - 1);
+    double v = double(j) / (height - 1);
+    return ray(u, v);
 }
 
 RayTracer::Ray RayTracer::Camera::ray(double u, double v) const

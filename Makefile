@@ -7,15 +7,18 @@
 NAME = raytracer
 
 CXX = g++
-CXXFLAGS = -Wall -Wextra -Werror -std=c++20 -Iinclude
+CXXFLAGS = -Wall -Wextra -Werror -std=c++20 -Iinclude -Isrc
 
-SRC = 	src/main.cpp 					\
-		src/Math/Vector3D.cpp 			\
-		src/Math/Point3D.cpp 			\
-		src/RayTracer/Ray.cpp 			\
-		src/RayTracer/Sphere.cpp 		\
-		src/RayTracer/Rectangle3D.cpp	\
-		src/RayTracer/Camera.cpp 		\
+SRC = 	src/main.cpp 					   \
+		src/Math/Vector3D.cpp 			   \
+		src/Math/Point3D.cpp 			   \
+		src/Math/Color.cpp 				   \
+		src/RayTracer/Ray.cpp 			   \
+		src/RayTracer/Sphere.cpp 		   \
+		src/RayTracer/Rectangle3D.cpp	   \
+		src/RayTracer/Camera.cpp 		   \
+		src/RayTracer/AmbientLight.cpp	   \
+		src/RayTracer/DirectionalLight.cpp \
 
 
 OBJ = $(SRC:.cpp=.o)

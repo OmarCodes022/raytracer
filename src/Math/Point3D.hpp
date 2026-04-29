@@ -25,4 +25,5 @@ namespace Math {
         Vector3D operator+(const Point3D &p) const;
         Vector3D operator-(const Point3D &p) const;
     };
+
 }

@@ -16,6 +16,8 @@ namespace RayTracer {
     public:
         Math::Point3D origin;
         Rectangle3D screen;
+        int width;
+        int height;
 
         Camera();
         Camera(const Camera &other) = default;
@@ -23,6 +25,7 @@ namespace RayTracer {
         ~Camera() = default;
 
         Ray ray(double u, double v) const;
+        Ray rayForPixel(int i, int j) const;
     };
 
 }

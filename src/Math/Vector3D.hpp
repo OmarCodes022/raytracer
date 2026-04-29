@@ -1,9 +1,16 @@
+/*
+** EPITECH PROJECT, 2026
+** raytracer
+** File description:
+** Vector3D
+*/
+
 #pragma once
 
 namespace Math {
 
     class Vector3D {
-        public:
+    public:
         double x;
         double y;
         double z;
@@ -14,6 +21,7 @@ namespace Math {
 
         double length() const;
         double dot(const Vector3D &b) const;
+        Vector3D normalize() const;
 
         Vector3D operator+(const Vector3D &other) const;
         Vector3D &operator+=(const Vector3D &other);
@@ -29,4 +37,5 @@ namespace Math {
         Vector3D operator/(double value) const;
         Vector3D &operator/=(double value);
     };
+
 }

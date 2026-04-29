@@ -2,24 +2,25 @@
 ** EPITECH PROJECT, 2026
 ** raytracer
 ** File description:
-** bs
+** Vector3D
 */
 
 #include "Vector3D.hpp"
-#include "cmath"
-
+#include <cmath>
 
 Math::Vector3D::Vector3D(double x, double y, double z)
-    : x(x)
-    , y(y)
-    , z(z)
+    : x(x), y(y), z(z)
 {
 }
 
 double Math::Vector3D::length() const
 {
-    double res = ::pow(x, 2) + ::pow(y, 2) + ::pow(z, 2);
-    return ::sqrt(res);
+    return std::sqrt(x*x + y*y + z*z);
+}
+
+Math::Vector3D Math::Vector3D::normalize() const
+{
+    return *this / length();
 }
 
 double Math::Vector3D::dot(const Vector3D &b) const
@@ -27,80 +28,16 @@ double Math::Vector3D::dot(const Vector3D &b) const
     return x * b.x + y * b.y + z * b.z;
 }
 
-Math::Vector3D Math::Vector3D::operator+(const Vector3D &other) const
-{
-    return Vector3D(x + other.x, y + other.y, z + other.z);
-}
+Math::Vector3D Math::Vector3D::operator+(const Vector3D &o) const { return {x+o.x, y+o.y, z+o.z}; }
+Math::Vector3D &Math::Vector3D::operator+=(const Vector3D &o) { x+=o.x; y+=o.y; z+=o.z; return *this; }
+Math::Vector3D Math::Vector3D::operator-(const Vector3D &o) const { return {x-o.x, y-o.y, z-o.z}; }
+Math::Vector3D &Math::Vector3D::operator-=(const Vector3D &o) { x-=o.x; y-=o.y; z-=o.z; return *this; }
+Math::Vector3D Math::Vector3D::operator*(const Vector3D &o) const { return {x*o.x, y*o.y, z*o.z}; }
+Math::Vector3D &Math::Vector3D::operator*=(const Vector3D &o) { x*=o.x; y*=o.y; z*=o.z; return *this; }
+Math::Vector3D Math::Vector3D::operator/(const Vector3D &o) const { return {x/o.x, y/o.y, z/o.z}; }
+Math::Vector3D &Math::Vector3D::operator/=(const Vector3D &o) { x/=o.x; y/=o.y; z/=o.z; return *this; }
 
-Math::Vector3D &Math::Vector3D::operator+=(const Vector3D &other)
-{
-    x += other.x;
-    y += other.y;
-    z += other.z;
-    return *this;
-}
-
-Math::Vector3D Math::Vector3D::operator-(const Vector3D &other) const
-{
-    return Vector3D(x - other.x, y - other.y, z - other.z);
-}
-
-Math::Vector3D &Math::Vector3D::operator-=(const Vector3D &other)
-{
-    x -= other.x;
-    y -= other.y;
-    z -= other.z;
-    return *this;
-}
-
-Math::Vector3D Math::Vector3D::operator*(const Vector3D &other) const
-{
-    return Vector3D(x * other.x, y * other.y, z * other.z);
-}
-
-Math::Vector3D &Math::Vector3D::operator*=(const Vector3D &other)
-{
-    x *= other.x;
-    y *= other.y;
-    z *= other.z;
-    return *this;
-}
-
-Math::Vector3D Math::Vector3D::operator/(const Vector3D &other) const
-{
-    return Vector3D(x / other.x, y / other.y, z / other.z);
-}
-
-Math::Vector3D &Math::Vector3D::operator/=(const Vector3D &other)
-{
-    x /= other.x;
-    y /= other.y;
-    z /= other.z;
-    return *this;
-}
-
-Math::Vector3D Math::Vector3D::operator*(double value) const
-{
-    return Vector3D(x * value, y * value, z * value);
-}
-
-Math::Vector3D &Math::Vector3D::operator*=(double value)
-{
-    x *= value;
-    y *= value;
-    z *= value;
-    return *this;
-}
-
-Math::Vector3D Math::Vector3D::operator/(double value) const
-{
-    return Vector3D(x / value, y / value, z / value);
-}
-
-Math::Vector3D &Math::Vector3D::operator/=(double value)
-{
-    x /= value;
-    y /= value;
-    z /= value;
-    return *this;
-}
+Math::Vector3D Math::Vector3D::operator*(double v) const { return {x*v, y*v, z*v}; }
+Math::Vector3D &Math::Vector3D::operator*=(double v) { x*=v; y*=v; z*=v; return *this; }
+Math::Vector3D Math::Vector3D::operator/(double v) const { return {x/v, y/v, z/v}; }
+Math::Vector3D &Math::Vector3D::operator/=(double v) { x/=v; y/=v; z/=v; return *this; }
