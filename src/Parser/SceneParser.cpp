@@ -9,7 +9,7 @@
 #include <stdexcept>
 #include <vector>
 
-static double getDouble(const libconfig::Setting &s, const char *key, double def = 0.0)
+double Parser::SceneParser::getDouble(const libconfig::Setting &s, const char *key, double def)
 {
     double dv = def;
     if (s.lookupValue(key, dv))
@@ -20,11 +20,19 @@ static double getDouble(const libconfig::Setting &s, const char *key, double def
     return def;
 }
 
-static int getInt(const libconfig::Setting &s, const char *key, int def = 0)
+int Parser::SceneParser::getInt(const libconfig::Setting &s, const char *key, int def)
 {
     int iv = def;
     s.lookupValue(key, iv);
     return iv;
+}
+
+void Parser::SceneParser::require(const libconfig::Setting &s, const char *key, const char *context)
+{
+    if (!s.exists(key))
+        throw std::runtime_error(
+            std::string("missing '") + key + "' in " + context
+        );
 }
 
 Parser::SceneParser::SceneParser(const std::string &filename)
@@ -47,15 +55,20 @@ RayTracer::Camera Parser::SceneParser::parseCamera() const
     RayTracer::Camera cam;
 
     const libconfig::Setting &root = _cfg.getRoot();
-    if (!root.exists("camera"))
-        return cam;
+    require(root, "camera", "scene file");
 
     const libconfig::Setting &camera = root["camera"];
+    require(camera, "resolution", "camera");
 
-    if (camera.exists("resolution")) {
-        const libconfig::Setting &res = camera["resolution"];
-        res.lookupValue("width",  cam.width);
-        res.lookupValue("height", cam.height);
+    const libconfig::Setting &res = camera["resolution"];
+    require(res, "width",  "camera.resolution");
+    require(res, "height", "camera.resolution");
+    res.lookupValue("width",  cam.width);
+    res.lookupValue("height", cam.height);
+
+    if (camera.exists("position")) {
+        const libconfig::Setting &pos = camera["position"];
+        cam.origin = Math::Point3D(getDouble(pos, "x"), getDouble(pos, "y"), getDouble(pos, "z"));
     }
 
     if (camera.exists("position")) {
@@ -81,16 +94,20 @@ std::vector<RayTracer::Sphere> Parser::SceneParser::parseSpheres() const
     const libconfig::Setting &list = primitives["spheres"];
     for (int i = 0; i < list.getLength(); i++) {
         const libconfig::Setting &s = list[i];
+        std::string ctx = "spheres[" + std::to_string(i) + "]";
+        require(s, "r",     ctx.c_str());
+        require(s, "color", ctx.c_str());
+        require(s["color"], "r", (ctx + ".color").c_str());
+        require(s["color"], "g", (ctx + ".color").c_str());
+        require(s["color"], "b", (ctx + ".color").c_str());
+
         double x = getDouble(s, "x");
         double y = getDouble(s, "y");
         double z = getDouble(s, "z");
-        double r = getDouble(s, "r", 1.0);
-        int cr = 255, cg = 255, cb = 255;
-        if (s.exists("color")) {
-            cr = getInt(s["color"], "r", 255);
-            cg = getInt(s["color"], "g", 255);
-            cb = getInt(s["color"], "b", 255);
-        }
+        double r = getDouble(s, "r");
+        int cr = getInt(s["color"], "r");
+        int cg = getInt(s["color"], "g");
+        int cb = getInt(s["color"], "b");
         spheres.emplace_back(Math::Point3D(x, y, z), r, Math::Color(cr, cg, cb));
     }
     return spheres;
