@@ -7,7 +7,8 @@
 NAME = raytracer
 
 CXX = g++
-CXXFLAGS = -Wall -Wextra -Werror -std=c++20 -Iinclude -Isrc
+CXXFLAGS = -Wall -Wextra -Werror -std=c++20 -Iinclude -Isrc -I/opt/homebrew/include
+LDFLAGS  = -L/opt/homebrew/lib -lconfig++
 
 SRC = 	src/main.cpp 					   \
 		src/Math/Vector3D.cpp 			   \
@@ -19,6 +20,8 @@ SRC = 	src/main.cpp 					   \
 		src/RayTracer/Camera.cpp 		   \
 		src/RayTracer/AmbientLight.cpp	   \
 		src/RayTracer/DirectionalLight.cpp \
+		src/RayTracer/Scene.cpp            \
+		src/Parser/SceneParser.cpp         \
 
 
 OBJ = $(SRC:.cpp=.o)
@@ -26,7 +29,7 @@ OBJ = $(SRC:.cpp=.o)
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	@$(CXX) $(OBJ) -o $(NAME)
+	@$(CXX) $(OBJ) -o $(NAME) $(LDFLAGS)
 	@#run a make clean after to remove the .o files
 	@$(MAKE) clean
 

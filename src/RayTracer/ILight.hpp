@@ -13,6 +13,7 @@ namespace RayTracer {
     class ILight {
     public:
         virtual ~ILight() = default;
+
         virtual Math::Color computeLight(
             const Math::Point3D &hitPoint,
             const Math::Vector3D &normal,

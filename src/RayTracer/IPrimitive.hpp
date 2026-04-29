@@ -22,6 +22,7 @@ namespace RayTracer {
     class IPrimitive {
     public:
         virtual ~IPrimitive() = default;
+
         virtual std::optional<HitRecord> hits(const Ray &ray) const = 0;
     };
 

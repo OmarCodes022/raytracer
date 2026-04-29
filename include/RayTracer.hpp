@@ -14,3 +14,4 @@
 #include "../src/RayTracer/Camera.hpp"
 #include "../src/RayTracer/AmbientLight.hpp"
 #include "../src/RayTracer/DirectionalLight.hpp"
+#include "../src/RayTracer/Scene.hpp"
