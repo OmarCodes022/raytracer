@@ -8,7 +8,7 @@
 
 #include "Translation.hpp"
 
-RayTracer::Translation::Translation(std::shared_ptr<IPrimitive> primitive, const Math::Vector3D &offset)
+RayTracer::Translation::Translation(std::unique_ptr<IPrimitive> primitive, const Math::Vector3D &offset)
     : _primitive(std::move(primitive)), _offset(offset)
 {
 }
