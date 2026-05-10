@@ -102,9 +102,59 @@ std::vector<std::unique_ptr<RayTracer::IPrimitive>> Parser::SceneParser::parsePr
             int    cr = getInt(s["color"], "r");
             int    cg = getInt(s["color"], "g");
             int    cb = getInt(s["color"], "b");
-            primitives.push_back(
-                std::make_unique<RayTracer::Sphere>(Math::Point3D(x, y, z), r, Math::Color(cr, cg, cb))
+            auto prim = std::make_unique<RayTracer::Sphere>(
+                Math::Point3D(x, y, z), r, Math::Color(cr, cg, cb)
             );
+            if (s.exists("translate")) {
+                double tx = getDouble(s["translate"], "x");
+                double ty = getDouble(s["translate"], "y");
+                double tz = getDouble(s["translate"], "z");
+                primitives.push_back(std::make_unique<RayTracer::Translation>(
+                    std::move(prim), Math::Vector3D(tx, ty, tz)
+                ));
+            } else {
+                primitives.push_back(std::move(prim));
+            }
+        }
+    }
+
+    if (primNode.exists("planes")) {
+        const libconfig::Setting &list = primNode["planes"];
+        for (int i = 0; i < list.getLength(); i++) {
+            const libconfig::Setting &s = list[i];
+            std::string ctx = "planes[" + std::to_string(i) + "]";
+            require(s, "axis",     ctx.c_str());
+            require(s, "position", ctx.c_str());
+            require(s, "color",    ctx.c_str());
+            require(s["color"], "r", (ctx + ".color").c_str());
+            require(s["color"], "g", (ctx + ".color").c_str());
+            require(s["color"], "b", (ctx + ".color").c_str());
+
+            std::string axis;
+            s.lookupValue("axis", axis);
+            double position = getDouble(s, "position");
+            int cr = getInt(s["color"], "r");
+            int cg = getInt(s["color"], "g");
+            int cb = getInt(s["color"], "b");
+
+            Math::Point3D  planePoint(0, 0, 0);
+            Math::Vector3D planeNormal(0, 0, 1);
+            if (axis == "X") { planePoint = {position, 0, 0}; planeNormal = {1, 0, 0}; }
+            else if (axis == "Y") { planePoint = {0, position, 0}; planeNormal = {0, 1, 0}; }
+            else if (axis == "Z") { planePoint = {0, 0, position}; planeNormal = {0, 0, 1}; }
+            else throw std::runtime_error("invalid axis '" + axis + "' in " + ctx + " — use X, Y or Z");
+
+            auto prim = std::make_unique<RayTracer::Plane>(planePoint, planeNormal, Math::Color(cr, cg, cb));
+            if (s.exists("translate")) {
+                double tx = getDouble(s["translate"], "x");
+                double ty = getDouble(s["translate"], "y");
+                double tz = getDouble(s["translate"], "z");
+                primitives.push_back(std::make_unique<RayTracer::Translation>(
+                    std::move(prim), Math::Vector3D(tx, ty, tz)
+                ));
+            } else {
+                primitives.push_back(std::move(prim));
+            }
         }
     }
 
