@@ -12,7 +12,22 @@ RayTracer::Camera::Camera()
     , screen(Math::Point3D(-1, -1, -1), Math::Vector3D(2, 0, 0), Math::Vector3D(0, 2, 0))
     , width(400)
     , height(400)
+    , fieldOfView(72.0)
 {
+    updateScreen();
+}
+
+void RayTracer::Camera::updateScreen()
+{
+    double h = tan(fieldOfView / 2 * std::numbers::pi / 180);
+    double half_height = h * static_cast<double>(height) / width;
+
+    screen = Math::Rectangle3D(
+        Math::Point3D(-h, -half_height, -1),
+        Math::Vector3D(2 * h, 0, 0),
+        Math::Vector3D(0, 2 * half_height, 0)
+    );
+
 }
 
 RayTracer::Ray RayTracer::Camera::rayForPixel(int i, int j) const
