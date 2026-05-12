@@ -18,7 +18,7 @@ namespace Math {
         double a;
 
         Color() = default;
-        Color(double r, double g, double b, double a = 255);
+        Color(double r, double g, double b, double a = 1.0);
         ~Color() = default;
 
         Color operator+(const Color &other) const;
