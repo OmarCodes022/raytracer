@@ -13,10 +13,10 @@ RayTracer::AmbientLight::AmbientLight(double intensity)
 }
 
 Math::Color RayTracer::AmbientLight::computeLight(
-    const Math::Point3D &,
+    const Math::Point3D &point,
     const Math::Vector3D &,
-    const Math::Color &color
+    const IMaterial &material
 ) const
 {
-    return color * intensity;
+    return material.getColor(point) * (intensity * material.getAmbient());
 }

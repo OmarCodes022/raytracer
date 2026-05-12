@@ -8,6 +8,7 @@
 #pragma once
 #include "Math.hpp"
 #include "Ray.hpp"
+#include "IMaterial.hpp"
 #include <optional>
 
 namespace RayTracer {
@@ -16,7 +17,7 @@ namespace RayTracer {
         double t;
         Math::Point3D point;
         Math::Vector3D normal;
-        Math::Color color;
+        const IMaterial *material; // non-owning, primitive owns the material
     };
 
     class IPrimitive {

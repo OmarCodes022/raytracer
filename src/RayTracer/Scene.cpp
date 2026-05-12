@@ -25,7 +25,7 @@ void RayTracer::Scene::render(std::ostream &out) const
             if (closest) {
                 Math::Color lit(0, 0, 0);
                 for (const auto &light : lights)
-                    lit += light->computeLight(closest->point, closest->normal, closest->color);
+                    lit += light->computeLight(closest->point, closest->normal, *closest->material);
                 lit.write(out);
             } else {
                 Math::Color(20 / 255.0, 20 / 255.0, 40 / 255.0).write(out);

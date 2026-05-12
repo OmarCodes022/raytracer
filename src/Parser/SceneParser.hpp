@@ -28,6 +28,7 @@ namespace Parser {
         static double getDouble(const libconfig::Setting &s, const char *key, double def = 0.0);
         static int    getInt   (const libconfig::Setting &s, const char *key, int    def = 0);
         static void   require  (const libconfig::Setting &s, const char *key, const char *context);
+        static std::unique_ptr<RayTracer::IMaterial> parseMaterial(const libconfig::Setting &s, const std::string &ctx);
     };
 
 }

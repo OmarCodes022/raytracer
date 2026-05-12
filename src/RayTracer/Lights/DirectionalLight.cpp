@@ -14,12 +14,12 @@ RayTracer::DirectionalLight::DirectionalLight(const Math::Vector3D &direction, d
 }
 
 Math::Color RayTracer::DirectionalLight::computeLight(
-    const Math::Point3D &,
+    const Math::Point3D &point,
     const Math::Vector3D &normal,
-    const Math::Color &color
+    const IMaterial &material
 ) const
 {
     Math::Vector3D dir = direction.normalize();
-    double diffuse = std::max(0.0, normal.dot(dir * -1.0));
-    return color * (diffuse * intensity);
+    double diff = std::max(0.0, normal.dot(dir * -1.0));
+    return material.getColor(point) * (diff * intensity * material.getDiffuse());
 }
