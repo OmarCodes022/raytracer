@@ -8,6 +8,8 @@
 #pragma once
 #include "../src/RayTracer/IPrimitive.hpp"
 #include "../src/RayTracer/ILight.hpp"
+#include "../src/RayTracer/IMaterial.hpp"
+#include "../src/RayTracer/Materials/FlatMaterial.hpp"
 #include "../src/RayTracer/Ray.hpp"
 #include "../src/RayTracer/Primitives/Sphere.hpp"
 #include "../src/RayTracer/Primitives/Plane.hpp"
