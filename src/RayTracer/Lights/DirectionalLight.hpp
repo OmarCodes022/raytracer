@@ -20,7 +20,7 @@ namespace RayTracer {
         Math::Color computeLight(
             const Math::Point3D &hitPoint,
             const Math::Vector3D &normal,
-            const Math::Color &color
+            const IMaterial &material
         ) const override;
     };
 
