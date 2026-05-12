@@ -71,6 +71,14 @@ RayTracer::Camera Parser::SceneParser::parseCamera() const
         cam.origin = Math::Point3D(getDouble(pos, "x"), getDouble(pos, "y"), getDouble(pos, "z"));
     }
 
+    if (camera.exists("rotation")) {
+        const libconfig::Setting &rot = camera["rotation"];
+        cam.rotation = Math::Vector3D(getDouble(rot, "x"), getDouble(rot, "y"), getDouble(rot, "z"));
+    }
+
+    cam.fieldOfView = getDouble(camera, "fieldOfView", 72.0);
+    cam.updateScreen();
+
     return cam;
 }
 
