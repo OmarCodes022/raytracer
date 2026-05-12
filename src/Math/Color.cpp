@@ -42,17 +42,23 @@ Math::Color &Math::Color::operator*=(double factor)
 Math::Color Math::Color::clamp() const
 {
     return {
-        std::clamp(r, 0.0, 255.0),
-        std::clamp(g, 0.0, 255.0),
-        std::clamp(b, 0.0, 255.0),
-        std::clamp(a, 0.0, 255.0)
+        std::max(0.0, r),
+        std::max(0.0, g),
+        std::max(0.0, b),
+        std::clamp(a, 0.0, 1.0)
     };
 }
 
 void Math::Color::write(std::ostream &out) const
 {
-    Color c = clamp();
-    out << static_cast<int>(c.r) << ' '
-        << static_cast<int>(c.g) << ' '
-        << static_cast<int>(c.b) << '\n';
+    auto tonemap = [](double x) {
+        x = std::max(0.0, x);       // no negative light
+        x = x / (x + 1.0);         // Reinhard: compress HDR into [0,1]
+        return std::pow(x, 1.0 / 2.2); // gamma correction for monitor output
+    };
+
+    // 255.999 avoids float imprecision dropping 255 to 254
+    out << static_cast<int>(tonemap(r) * 255.999) << ' '
+        << static_cast<int>(tonemap(g) * 255.999) << ' '
+        << static_cast<int>(tonemap(b) * 255.999) << '\n';
 }
