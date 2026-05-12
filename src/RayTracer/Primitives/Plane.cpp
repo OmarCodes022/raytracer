@@ -8,8 +8,8 @@
 #include "Plane.hpp"
 #include <cmath>
 
-RayTracer::Plane::Plane(const Math::Point3D &point, const Math::Vector3D &normal, const Math::Color &color)
-    : point(point), normal(normal), color(color)
+RayTracer::Plane::Plane(const Math::Point3D &point, const Math::Vector3D &normal, std::unique_ptr<IMaterial> material)
+    : point(point), normal(normal), material(std::move(material))
 {
 }
 
@@ -28,5 +28,5 @@ std::optional<RayTracer::HitRecord> RayTracer::Plane::hits(const Ray &ray) const
     Math::Point3D  hitPoint  = ray.origin + (ray.direction * t);
     Math::Vector3D hitNormal = (denom > 0 ? normal * -1.0 : normal).normalize();
 
-    return HitRecord{t, hitPoint, hitNormal, color};
+    return HitRecord{t, hitPoint, hitNormal, material.get()};
 }
