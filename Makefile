@@ -23,6 +23,7 @@ SRC = 	src/main.cpp 					   \
 		src/RayTracer/Lights/AmbientLight.cpp     \
 		src/RayTracer/Lights/DirectionalLight.cpp \
 		src/RayTracer/Scene.cpp            \
+		src/RayTracer/Materials/FlatMaterial.cpp \
 		src/Parser/SceneParser.cpp         \
 
 
