@@ -6,6 +6,7 @@
 */
 
 #include "SceneParser.hpp"
+#include "../RayTracer/Materials/FlatMaterial.hpp"
 #include <stdexcept>
 #include <memory>
 
@@ -33,6 +34,29 @@ void Parser::SceneParser::require(const libconfig::Setting &s, const char *key, 
         throw std::runtime_error(
             std::string("missing '") + key + "' in " + context
         );
+}
+
+std::unique_ptr<RayTracer::IMaterial> Parser::SceneParser::parseMaterial(
+    const libconfig::Setting &s, const std::string &ctx)
+{
+    require(s, "color", ctx.c_str());
+    int cr = getInt(s["color"], "r");
+    int cg = getInt(s["color"], "g");
+    int cb = getInt(s["color"], "b");
+    Math::Color color(cr / 255.0, cg / 255.0, cb / 255.0);
+
+    double ambient   = 1.0;
+    double diffuse   = 1.0;
+    double specular  = 0.0;
+    double shininess = 32.0;
+    if (s.exists("material")) {
+        const libconfig::Setting &m = s["material"];
+        ambient   = getDouble(m, "ambient",   ambient);
+        diffuse   = getDouble(m, "diffuse",   diffuse);
+        specular  = getDouble(m, "specular",  specular);
+        shininess = getDouble(m, "shininess", shininess);
+    }
+    return std::make_unique<RayTracer::FlatMaterial>(color, ambient, diffuse, specular, shininess);
 }
 
 Parser::SceneParser::SceneParser(const std::string &filename)
@@ -97,21 +121,14 @@ std::vector<std::unique_ptr<RayTracer::IPrimitive>> Parser::SceneParser::parsePr
         for (int i = 0; i < list.getLength(); i++) {
             const libconfig::Setting &s = list[i];
             std::string ctx = "spheres[" + std::to_string(i) + "]";
-            require(s, "r",     ctx.c_str());
-            require(s, "color", ctx.c_str());
-            require(s["color"], "r", (ctx + ".color").c_str());
-            require(s["color"], "g", (ctx + ".color").c_str());
-            require(s["color"], "b", (ctx + ".color").c_str());
+            require(s, "r", ctx.c_str());
 
-            double x  = getDouble(s, "x");
-            double y  = getDouble(s, "y");
-            double z  = getDouble(s, "z");
-            double r  = getDouble(s, "r");
-            int    cr = getInt(s["color"], "r");
-            int    cg = getInt(s["color"], "g");
-            int    cb = getInt(s["color"], "b");
+            double x = getDouble(s, "x");
+            double y = getDouble(s, "y");
+            double z = getDouble(s, "z");
+            double r = getDouble(s, "r");
             auto prim = std::make_unique<RayTracer::Sphere>(
-                Math::Point3D(x, y, z), r, Math::Color(cr / 255.0, cg / 255.0, cb / 255.0)
+                Math::Point3D(x, y, z), r, parseMaterial(s, ctx)
             );
             if (s.exists("translate")) {
                 double tx = getDouble(s["translate"], "x");
@@ -133,17 +150,10 @@ std::vector<std::unique_ptr<RayTracer::IPrimitive>> Parser::SceneParser::parsePr
             std::string ctx = "planes[" + std::to_string(i) + "]";
             require(s, "axis",     ctx.c_str());
             require(s, "position", ctx.c_str());
-            require(s, "color",    ctx.c_str());
-            require(s["color"], "r", (ctx + ".color").c_str());
-            require(s["color"], "g", (ctx + ".color").c_str());
-            require(s["color"], "b", (ctx + ".color").c_str());
 
             std::string axis;
             s.lookupValue("axis", axis);
             double position = getDouble(s, "position");
-            int cr = getInt(s["color"], "r");
-            int cg = getInt(s["color"], "g");
-            int cb = getInt(s["color"], "b");
 
             Math::Point3D  planePoint(0, 0, 0);
             Math::Vector3D planeNormal(0, 0, 1);
@@ -152,7 +162,7 @@ std::vector<std::unique_ptr<RayTracer::IPrimitive>> Parser::SceneParser::parsePr
             else if (axis == "Z") { planePoint = {0, 0, position}; planeNormal = {0, 0, 1}; }
             else throw std::runtime_error("invalid axis '" + axis + "' in " + ctx + " — use X, Y or Z");
 
-            auto prim = std::make_unique<RayTracer::Plane>(planePoint, planeNormal, Math::Color(cr / 255.0, cg / 255.0, cb / 255.0));
+            auto prim = std::make_unique<RayTracer::Plane>(planePoint, planeNormal, parseMaterial(s, ctx));
             if (s.exists("translate")) {
                 double tx = getDouble(s["translate"], "x");
                 double ty = getDouble(s["translate"], "y");
