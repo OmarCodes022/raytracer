@@ -19,7 +19,12 @@ namespace RayTracer {
         Math::Rectangle3D screen;
         int width;
         int height;
+
         double fieldOfView;
+        Math::Vector3D rotation;
+        double rotationX;
+        double rotationY;
+        double rotationZ;
 
         Camera();
         Camera(const Camera &other) = default;
