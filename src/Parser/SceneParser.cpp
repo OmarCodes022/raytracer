@@ -111,7 +111,7 @@ std::vector<std::unique_ptr<RayTracer::IPrimitive>> Parser::SceneParser::parsePr
             int    cg = getInt(s["color"], "g");
             int    cb = getInt(s["color"], "b");
             auto prim = std::make_unique<RayTracer::Sphere>(
-                Math::Point3D(x, y, z), r, Math::Color(cr, cg, cb)
+                Math::Point3D(x, y, z), r, Math::Color(cr / 255.0, cg / 255.0, cb / 255.0)
             );
             if (s.exists("translate")) {
                 double tx = getDouble(s["translate"], "x");
@@ -152,7 +152,7 @@ std::vector<std::unique_ptr<RayTracer::IPrimitive>> Parser::SceneParser::parsePr
             else if (axis == "Z") { planePoint = {0, 0, position}; planeNormal = {0, 0, 1}; }
             else throw std::runtime_error("invalid axis '" + axis + "' in " + ctx + " — use X, Y or Z");
 
-            auto prim = std::make_unique<RayTracer::Plane>(planePoint, planeNormal, Math::Color(cr, cg, cb));
+            auto prim = std::make_unique<RayTracer::Plane>(planePoint, planeNormal, Math::Color(cr / 255.0, cg / 255.0, cb / 255.0));
             if (s.exists("translate")) {
                 double tx = getDouble(s["translate"], "x");
                 double ty = getDouble(s["translate"], "y");
