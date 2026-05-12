@@ -39,24 +39,25 @@ void Parser::SceneParser::require(const libconfig::Setting &s, const char *key, 
 std::unique_ptr<RayTracer::IMaterial> Parser::SceneParser::parseMaterial(
     const libconfig::Setting &s, const std::string &ctx)
 {
-    require(s, "color", ctx.c_str());
-    int cr = getInt(s["color"], "r");
-    int cg = getInt(s["color"], "g");
-    int cb = getInt(s["color"], "b");
+    require(s, "material", ctx.c_str());
+    const libconfig::Setting &m = s["material"];
+    std::string matCtx = ctx + ".material";
+
+    require(m, "type",  matCtx.c_str());
+    require(m, "color", matCtx.c_str());
+
+    std::string type;
+    m.lookupValue("type", type);
+
+    int cr = getInt(m["color"], "r");
+    int cg = getInt(m["color"], "g");
+    int cb = getInt(m["color"], "b");
     Math::Color color(cr / 255.0, cg / 255.0, cb / 255.0);
 
-    double ambient   = 1.0;
-    double diffuse   = 1.0;
-    double specular  = 0.0;
-    double shininess = 32.0;
-    if (s.exists("material")) {
-        const libconfig::Setting &m = s["material"];
-        ambient   = getDouble(m, "ambient",   ambient);
-        diffuse   = getDouble(m, "diffuse",   diffuse);
-        specular  = getDouble(m, "specular",  specular);
-        shininess = getDouble(m, "shininess", shininess);
-    }
-    return std::make_unique<RayTracer::FlatMaterial>(color, ambient, diffuse, specular, shininess);
+    if (type == "flat")
+        return std::make_unique<RayTracer::FlatMaterial>(color);
+
+    throw std::runtime_error("unknown material type '" + type + "' in " + matCtx);
 }
 
 Parser::SceneParser::SceneParser(const std::string &filename)
