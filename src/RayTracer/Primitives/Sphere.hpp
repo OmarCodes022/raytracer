@@ -7,6 +7,7 @@
 
 #pragma once
 #include "../IPrimitive.hpp"
+#include <memory>
 
 namespace RayTracer {
 
@@ -14,9 +15,9 @@ namespace RayTracer {
     public:
         Math::Point3D center;
         double radius;
-        Math::Color color;
+        std::unique_ptr<IMaterial> material;
 
-        Sphere(const Math::Point3D &center, double radius, const Math::Color &color);
+        Sphere(const Math::Point3D &center, double radius, std::unique_ptr<IMaterial> material);
         std::optional<HitRecord> hits(const Ray &ray) const override;
     };
 

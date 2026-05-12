@@ -8,8 +8,8 @@
 #include "Sphere.hpp"
 #include <cmath>
 
-RayTracer::Sphere::Sphere(const Math::Point3D &center, double radius, const Math::Color &color)
-    : center(center), radius(radius), color(color)
+RayTracer::Sphere::Sphere(const Math::Point3D &center, double radius, std::unique_ptr<IMaterial> material)
+    : center(center), radius(radius), material(std::move(material))
 {
 }
 
@@ -34,5 +34,5 @@ std::optional<RayTracer::HitRecord> RayTracer::Sphere::hits(const Ray &ray) cons
     Math::Point3D point = ray.origin + ray.direction * t;
     Math::Vector3D normal = (point - center) / radius;
 
-    return HitRecord{t, point, normal, color};
+    return HitRecord{t, point, normal, material.get()};
 }
