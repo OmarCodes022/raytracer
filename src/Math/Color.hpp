@@ -25,6 +25,7 @@ namespace Math {
         Color &operator+=(const Color &other);
         Color operator*(double factor) const;
         Color &operator*=(double factor);
+        Color operator*(const Color &other) const;
 
         Color clamp() const;
         void write(std::ostream &out) const;

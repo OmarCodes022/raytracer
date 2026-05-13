@@ -39,6 +39,11 @@ Math::Color &Math::Color::operator*=(double factor)
     return *this;
 }
 
+Math::Color Math::Color::operator*(const Color &other) const
+{
+    return {r * other.r, g * other.g, b * other.b, a};
+}
+
 Math::Color Math::Color::clamp() const
 {
     return {

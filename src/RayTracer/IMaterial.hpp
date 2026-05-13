@@ -7,19 +7,29 @@
 
 #pragma once
 #include "Math.hpp"
+#include "Ray.hpp"
+#include <optional>
 
 namespace RayTracer {
+
+    struct HitRecord;
+
+    struct ScatterRecord {
+        Ray         scattered;
+        Math::Color color;
+    };
 
     class IMaterial {
     public:
         virtual ~IMaterial() = default;
 
-        // takes point for future texture/UV support
         virtual Math::Color getColor(const Math::Point3D &point) const = 0;
-        virtual double getAmbient()   const = 0;
-        virtual double getDiffuse()   const = 0;
-        virtual double getSpecular()  const = 0;
-        virtual double getShininess() const = 0;
+        virtual double getAmbient()      const = 0;
+        virtual double getDiffuse()      const = 0;
+        virtual double getReflectivity() const = 0;
+
+        // default: blends matte and mirror based on getReflectivity()
+        virtual std::optional<ScatterRecord> scatter(const Ray &in, const HitRecord &hit) const;
     };
 
 }
