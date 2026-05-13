@@ -14,6 +14,11 @@
 
 namespace Parser {
 
+    struct RendererConfig {
+        int samples  = 64;
+        int maxDepth = 8;
+    };
+
     class SceneParser {
     public:
         explicit SceneParser(const std::string &filename);
@@ -21,6 +26,7 @@ namespace Parser {
         RayTracer::Camera parseCamera() const;
         std::vector<std::unique_ptr<RayTracer::IPrimitive>> parsePrimitives() const;
         std::vector<std::unique_ptr<RayTracer::ILight>>     parseLights()     const;
+        RendererConfig                                       parseRenderer()   const;
 
     private:
         libconfig::Config _cfg;

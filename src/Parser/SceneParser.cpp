@@ -7,6 +7,7 @@
 
 #include "SceneParser.hpp"
 #include "../RayTracer/Materials/FlatMaterial.hpp"
+#include "../RayTracer/Materials/MetalMaterial.hpp"
 #include <stdexcept>
 #include <memory>
 
@@ -56,6 +57,8 @@ std::unique_ptr<RayTracer::IMaterial> Parser::SceneParser::parseMaterial(
 
     if (type == "flat")
         return std::make_unique<RayTracer::FlatMaterial>(color);
+    if (type == "metal")
+        return std::make_unique<RayTracer::MetalMaterial>(color);
 
     throw std::runtime_error("unknown material type '" + type + "' in " + matCtx);
 }
@@ -210,4 +213,16 @@ std::vector<std::unique_ptr<RayTracer::ILight>> Parser::SceneParser::parseLights
     }
 
     return lights;
+}
+
+Parser::RendererConfig Parser::SceneParser::parseRenderer() const
+{
+    RendererConfig cfg;
+    const libconfig::Setting &root = _cfg.getRoot();
+    if (!root.exists("renderer"))
+        return cfg;
+    const libconfig::Setting &r = root["renderer"];
+    cfg.samples  = getInt(r, "samples",  cfg.samples);
+    cfg.maxDepth = getInt(r, "maxDepth", cfg.maxDepth);
+    return cfg;
 }
