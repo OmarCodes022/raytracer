@@ -41,8 +41,8 @@ Parser::SceneParser::SceneParser(const std::string &filename)
     _materialFactories["glass"]    = std::make_unique<Factory::GlassMaterialFactory>();
     _primitiveFactories["spheres"] = std::make_unique<Factory::SphereFactory>();
     _primitiveFactories["planes"]  = std::make_unique<Factory::PlaneFactory>();
-    _primitiveFactories["cylinder"]  = std::make_unique<Factory::CylinderFactory>();
-    _primitiveFactories["cone"]  = std::make_unique<Factory::ConeFactory>();
+    _primitiveFactories["cylinders"]  = std::make_unique<Factory::CylinderFactory>();
+    _primitiveFactories["cones"]  = std::make_unique<Factory::ConeFactory>();
     _lightFactories["directional"] = std::make_unique<Factory::DirectionalLightFactory>();
 }
 

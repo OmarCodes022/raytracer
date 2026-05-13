@@ -5,22 +5,23 @@
 ** Cylinder
 */
 
-    #pragma once
-    #include "../IPrimitive.hpp"
-    #include <memory>
+#pragma once
 
-    namespace RayTracer {
+#include "../IPrimitive.hpp"
+#include <memory>
 
-        class Cylinder : public IPrimitive {
-        public:
-            Math::Point3D point;
-            Math::Vector3D normal;
-            std::unique_ptr<IMaterial> material;
-            double radius;
-            double height;
+namespace RayTracer {
 
-            Cylinder(const Math::Point3D &Point, const Math::Vector3D &Normal, std::unique_ptr<IMaterial> material, double Radius, double Height);
-            std::optional<HitRecord> hits(const Ray &ray) const override;
-        };
+    class Cylinder : public IPrimitive {
+    public:
+        Math::Point3D point;
+        Math::Vector3D normal;
+        std::unique_ptr<IMaterial> material;
+        double radius;
+        double height;
 
-    }
+        Cylinder(const Math::Point3D &Point, const Math::Vector3D &Normal, std::unique_ptr<IMaterial> material, double Radius, double Height);
+        std::optional<HitRecord> hits(const Ray &ray) const override;
+    };
+
+}
