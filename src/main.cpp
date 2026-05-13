@@ -33,7 +33,9 @@ int main(int argc, char *argv[])
         scene.cam        = parser.parseCamera();
         scene.primitives = parser.parsePrimitives();
         scene.lights     = parser.parseLights();
-        scene.render(std::cout);
+        auto cfg = parser.parseRenderer();
+        RayTracer::Renderer renderer(scene, cfg.samples, cfg.maxDepth);
+        renderer.render(std::cout);
     } catch (const std::exception &e) {
         std::cerr << "Error: " << e.what() << "\n";
         return 84;
