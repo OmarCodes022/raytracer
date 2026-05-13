@@ -1,0 +1,54 @@
+/*
+** EPITECH PROJECT, 2026
+** raytracer
+** File description:
+** Cylinder
+*/
+
+#include "Cylinder.hpp"
+#include <cmath>
+
+RayTracer::Cylinder::Cylinder(const Math::Point3D &point, const Math::Vector3D &normal, double radius, double height, const Math::Color &color)
+    : point(point), normal(normal), radius(radius), height(height), color(color)
+{
+}
+
+std::optional<RayTracer::HitRecord> RayTracer::Cylinder::hits(const Ray &ray) const
+{
+    Math::Vector3D distToOrigin = ray.origin - point;
+
+    double RayNormal = ray.direction.dot(normal);
+    double DistNormal = distToOrigin.dot(normal);
+
+    Math::Vector3D rayProj = ray.direction - normal * RayNormal;
+    Math::Vector3D distProj = distToOrigin - normal * DistNormal;
+
+    double a = rayProj.dot(rayProj);
+    double b = 2.0 * rayProj.dot(distProj);
+    double c = distProj.dot(distProj) - (radius * radius);
+
+    double delta = (b * b) - (4.0 * a * c);
+
+    if (delta < 0) {
+        return std::nullopt;
+    }
+
+    double sqrtDelta = std::sqrt(delta);
+    double t1 = (-b - sqrtDelta) / (2.0 * a);
+    double t2 = (-b + sqrtDelta) / (2.0 * a);
+
+    for (double t : {t1, t2}) {
+        if (t < 1e-4)
+            continue;
+
+        Math::Point3D hitPoint = ray.origin + ray.direction * t;
+        double hitHeight = (hitPoint - point).dot(normal);
+
+        if (hitHeight >= 0 && hitHeight <= height) {
+            Math::Point3D projectionOnAxis = point + normal * hitHeight;
+            Math::Vector3D hitNormal = (hitPoint - projectionOnAxis) / radius;
+            return HitRecord{t, hitPoint, hitNormal, color};
+        }
+    }
+    return std::nullopt;
+}
