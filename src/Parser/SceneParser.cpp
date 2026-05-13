@@ -6,62 +6,15 @@
 */
 
 #include "SceneParser.hpp"
-#include "../RayTracer/Materials/FlatMaterial.hpp"
-#include "../RayTracer/Materials/MetalMaterial.hpp"
+#include "ConfigHelper.hpp"
+#include "Factory/Materials/FlatMaterialFactory.hpp"
+#include "Factory/Materials/MetalMaterialFactory.hpp"
+#include "Factory/Primitives/SphereFactory.hpp"
+#include "Factory/Primitives/PlaneFactory.hpp"
+#include "Factory/Lights/DirectionalLightFactory.hpp"
 #include <stdexcept>
 #include <memory>
 
-double Parser::SceneParser::getDouble(const libconfig::Setting &s, const char *key, double def)
-{
-    double dv = def;
-    if (s.lookupValue(key, dv))
-        return dv;
-    int iv = 0;
-    if (s.lookupValue(key, iv))
-        return static_cast<double>(iv);
-    return def;
-}
-
-int Parser::SceneParser::getInt(const libconfig::Setting &s, const char *key, int def)
-{
-    int iv = def;
-    s.lookupValue(key, iv);
-    return iv;
-}
-
-void Parser::SceneParser::require(const libconfig::Setting &s, const char *key, const char *context)
-{
-    if (!s.exists(key))
-        throw std::runtime_error(
-            std::string("missing '") + key + "' in " + context
-        );
-}
-
-std::unique_ptr<RayTracer::IMaterial> Parser::SceneParser::parseMaterial(
-    const libconfig::Setting &s, const std::string &ctx)
-{
-    require(s, "material", ctx.c_str());
-    const libconfig::Setting &m = s["material"];
-    std::string matCtx = ctx + ".material";
-
-    require(m, "type",  matCtx.c_str());
-    require(m, "color", matCtx.c_str());
-
-    std::string type;
-    m.lookupValue("type", type);
-
-    int cr = getInt(m["color"], "r");
-    int cg = getInt(m["color"], "g");
-    int cb = getInt(m["color"], "b");
-    Math::Color color(cr / 255.0, cg / 255.0, cb / 255.0);
-
-    if (type == "flat")
-        return std::make_unique<RayTracer::FlatMaterial>(color);
-    if (type == "metal")
-        return std::make_unique<RayTracer::MetalMaterial>(color);
-
-    throw std::runtime_error("unknown material type '" + type + "' in " + matCtx);
-}
 
 Parser::SceneParser::SceneParser(const std::string &filename)
 {
@@ -76,6 +29,28 @@ Parser::SceneParser::SceneParser(const std::string &filename)
             ": " + e.getError()
         );
     }
+    _materialFactories["flat"]     = std::make_unique<Factory::FlatMaterialFactory>();
+    _materialFactories["metal"]    = std::make_unique<Factory::MetalMaterialFactory>();
+    _primitiveFactories["spheres"] = std::make_unique<Factory::SphereFactory>();
+    _primitiveFactories["planes"]  = std::make_unique<Factory::PlaneFactory>();
+    _lightFactories["directional"] = std::make_unique<Factory::DirectionalLightFactory>();
+}
+
+std::unique_ptr<RayTracer::IMaterial> Parser::SceneParser::parseMaterial(
+    const libconfig::Setting &s, const std::string &ctx) const
+{
+    require(s, "material", ctx.c_str());
+    const libconfig::Setting &m = s["material"];
+    std::string matCtx = ctx + ".material";
+
+    require(m, "type", matCtx.c_str());
+    std::string type;
+    m.lookupValue("type", type);
+
+    auto it = _materialFactories.find(type);
+    if (it == _materialFactories.end())
+        throw std::runtime_error("unknown material type '" + type + "' in " + matCtx);
+    return it->second->create(m);
 }
 
 RayTracer::Camera Parser::SceneParser::parseCamera() const
@@ -120,53 +95,15 @@ std::vector<std::unique_ptr<RayTracer::IPrimitive>> Parser::SceneParser::parsePr
 
     const libconfig::Setting &primNode = root["primitives"];
 
-    if (primNode.exists("spheres")) {
-        const libconfig::Setting &list = primNode["spheres"];
+    for (const auto &[key, factory] : _primitiveFactories) {
+        if (!primNode.exists(key.c_str()))
+            continue;
+        const libconfig::Setting &list = primNode[key.c_str()];
         for (int i = 0; i < list.getLength(); i++) {
             const libconfig::Setting &s = list[i];
-            std::string ctx = "spheres[" + std::to_string(i) + "]";
-            require(s, "r", ctx.c_str());
-
-            double x = getDouble(s, "x");
-            double y = getDouble(s, "y");
-            double z = getDouble(s, "z");
-            double r = getDouble(s, "r");
-            auto prim = std::make_unique<RayTracer::Sphere>(
-                Math::Point3D(x, y, z), r, parseMaterial(s, ctx)
-            );
-            if (s.exists("translate")) {
-                double tx = getDouble(s["translate"], "x");
-                double ty = getDouble(s["translate"], "y");
-                double tz = getDouble(s["translate"], "z");
-                primitives.push_back(std::make_unique<RayTracer::Translation>(
-                    std::move(prim), Math::Vector3D(tx, ty, tz)
-                ));
-            } else {
-                primitives.push_back(std::move(prim));
-            }
-        }
-    }
-
-    if (primNode.exists("planes")) {
-        const libconfig::Setting &list = primNode["planes"];
-        for (int i = 0; i < list.getLength(); i++) {
-            const libconfig::Setting &s = list[i];
-            std::string ctx = "planes[" + std::to_string(i) + "]";
-            require(s, "axis",     ctx.c_str());
-            require(s, "position", ctx.c_str());
-
-            std::string axis;
-            s.lookupValue("axis", axis);
-            double position = getDouble(s, "position");
-
-            Math::Point3D  planePoint(0, 0, 0);
-            Math::Vector3D planeNormal(0, 0, 1);
-            if (axis == "X") { planePoint = {position, 0, 0}; planeNormal = {1, 0, 0}; }
-            else if (axis == "Y") { planePoint = {0, position, 0}; planeNormal = {0, 1, 0}; }
-            else if (axis == "Z") { planePoint = {0, 0, position}; planeNormal = {0, 0, 1}; }
-            else throw std::runtime_error("invalid axis '" + axis + "' in " + ctx + " — use X, Y or Z");
-
-            auto prim = std::make_unique<RayTracer::Plane>(planePoint, planeNormal, parseMaterial(s, ctx));
+            std::string ctx = key + "[" + std::to_string(i) + "]";
+            auto mat  = parseMaterial(s, ctx);
+            auto prim = factory->create(s, std::move(mat));
             if (s.exists("translate")) {
                 double tx = getDouble(s["translate"], "x");
                 double ty = getDouble(s["translate"], "y");
@@ -198,17 +135,12 @@ std::vector<std::unique_ptr<RayTracer::ILight>> Parser::SceneParser::parseLights
         lights.push_back(std::make_unique<RayTracer::AmbientLight>(intensity));
     }
 
-    if (lightsNode.exists("directional")) {
-        const libconfig::Setting &list = lightsNode["directional"];
+    for (const auto &[key, factory] : _lightFactories) {
+        if (!lightsNode.exists(key.c_str()))
+            continue;
+        const libconfig::Setting &list = lightsNode[key.c_str()];
         for (int i = 0; i < list.getLength(); i++) {
-            const libconfig::Setting &d = list[i];
-            double x         = getDouble(d, "x");
-            double y         = getDouble(d, "y");
-            double z         = getDouble(d, "z", -1.0);
-            double intensity = getDouble(d, "intensity", 1.0);
-            lights.push_back(
-                std::make_unique<RayTracer::DirectionalLight>(Math::Vector3D(x, y, z), intensity)
-            );
+            lights.push_back(factory->create(list[i]));
         }
     }
 
