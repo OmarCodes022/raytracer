@@ -26,3 +26,4 @@
 #include "../src/Factory/IMaterialFactory.hpp"
 #include "../src/Factory/IPrimitiveFactory.hpp"
 #include "../src/Factory/ILightFactory.hpp"
+#include "../src/Transformation/Rotation.hpp"
