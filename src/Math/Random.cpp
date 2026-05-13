@@ -32,6 +32,14 @@ Math::Vector3D Math::reflect(const Vector3D &d, const Vector3D &n)
     return d - n * (2.0 * d.dot(n));
 }
 
+Math::Vector3D Math::refract(const Vector3D &d, const Vector3D &n, double ratio)
+{
+    double cos_theta = std::min(-d.dot(n), 1.0);
+    Vector3D perp  = (d + n * cos_theta) * ratio;
+    Vector3D paral = n * (-std::sqrt(std::fabs(1.0 - perp.dot(perp))));
+    return perp + paral;
+}
+
 bool Math::nearZero(const Vector3D &v)
 {
     const double eps = 1e-8;
