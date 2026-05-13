@@ -12,6 +12,9 @@
 std::unique_ptr<RayTracer::IPrimitive> Factory::CylinderFactory::create(
     const libconfig::Setting &s, std::unique_ptr<RayTracer::IMaterial> mat) const
 {
+    Parser::require(s, "x", "cylinder");
+    Parser::require(s, "y", "cylinder");
+    Parser::require(s, "z", "cylinder");
     Parser::require(s, "radius", "cylinder");
     Parser::require(s, "height", "cylinder");
 

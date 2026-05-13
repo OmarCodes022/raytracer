@@ -13,6 +13,9 @@
 std::unique_ptr<RayTracer::IPrimitive> Factory::ConeFactory::create(
     const libconfig::Setting &s, std::unique_ptr<RayTracer::IMaterial> mat) const
 {
+    Parser::require(s, "x", "cone");
+    Parser::require(s, "y", "cone");
+    Parser::require(s, "z", "cone");
     Parser::require(s, "radius", "cone");
     Parser::require(s, "height", "cone");
 
