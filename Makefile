@@ -28,8 +28,14 @@ SRC = 	src/main.cpp 					   \
 		src/RayTracer/Materials/FlatMaterial.cpp \
 		src/RayTracer/Materials/MetalMaterial.cpp \
 		src/Parser/SceneParser.cpp         \
-		src/Factory/Materials/FlatMaterialFactory.cpp  \
-		src/Factory/Materials/MetalMaterialFactory.cpp \
+		src/Factory/Materials/FlatMaterialFactory.cpp      \
+		src/Factory/Materials/MetalMaterialFactory.cpp     \
+		src/Factory/Materials/CheckerMaterialFactory.cpp   \
+		src/Factory/Materials/GlossyMaterialFactory.cpp    \
+		src/Factory/Materials/GlassMaterialFactory.cpp     \
+		src/RayTracer/Materials/CheckerMaterial.cpp        \
+		src/RayTracer/Materials/GlossyMaterial.cpp         \
+		src/RayTracer/Materials/GlassMaterial.cpp          \
 		src/Factory/Primitives/SphereFactory.cpp       \
 		src/Factory/Primitives/PlaneFactory.cpp        \
 		src/Factory/Lights/DirectionalLightFactory.cpp \
