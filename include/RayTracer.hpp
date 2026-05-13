@@ -10,6 +10,7 @@
 #include "../src/RayTracer/ILight.hpp"
 #include "../src/RayTracer/IMaterial.hpp"
 #include "../src/RayTracer/Materials/FlatMaterial.hpp"
+#include "../src/RayTracer/Materials/MetalMaterial.hpp"
 #include "../src/RayTracer/Ray.hpp"
 #include "../src/RayTracer/Primitives/Sphere.hpp"
 #include "../src/RayTracer/Primitives/Plane.hpp"
@@ -18,3 +19,4 @@
 #include "../src/RayTracer/Lights/AmbientLight.hpp"
 #include "../src/RayTracer/Lights/DirectionalLight.hpp"
 #include "../src/RayTracer/Scene.hpp"
+#include "../src/RayTracer/Renderer.hpp"
