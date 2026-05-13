@@ -8,7 +8,6 @@
 #pragma once
 #include <vector>
 #include <memory>
-#include <ostream>
 #include "Camera.hpp"
 #include "IPrimitive.hpp"
 #include "ILight.hpp"
@@ -22,8 +21,6 @@ namespace RayTracer {
         std::vector<std::unique_ptr<ILight>>     lights;
 
         Scene() = default;
-
-        void render(std::ostream &out) const;
     };
 
 }
