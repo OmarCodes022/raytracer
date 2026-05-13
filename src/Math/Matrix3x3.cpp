@@ -25,7 +25,7 @@ Math::Matrix3x3::Matrix3x3(double m00, double m01, double m02,
 
 Math::Vector3D Math::Matrix3x3::operator*(const Vector3D &vec) const
 {
-    // |a b c| . |x| = | a.x + b.y + c.y|
+    // |a b c| . |x| = | a.x + b.y + c.z|
 
     double resX = m[0][0] * vec.x + m[0][1] * vec.y + m[0][2] * vec.z;
     double resY = m[1][0] * vec.x + m[1][1] * vec.y + m[1][2] * vec.z; 
