@@ -1,10 +1,10 @@
 
 # ide
 .vscode
+.DS_Store
 
 # bin
 raytracer
-*.ppm
 
 # obj
 *.o
