@@ -7,6 +7,7 @@
 
 #pragma once
 #include <ostream>
+#include <cmath>
 
 namespace Math {
 

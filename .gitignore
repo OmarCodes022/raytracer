@@ -4,6 +4,7 @@
 
 # bin
 raytracer
+*.ppm
 
 # obj
 *.o
