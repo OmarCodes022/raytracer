@@ -7,6 +7,7 @@ raytracer
 
 # obj
 *.o
+.DS_Store
 
 # render outputs at root
 output.ppm
