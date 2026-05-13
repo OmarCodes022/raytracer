@@ -1,6 +1,7 @@
 
 # ide
 .vscode
+.DS_Store
 
 # bin
 raytracer
