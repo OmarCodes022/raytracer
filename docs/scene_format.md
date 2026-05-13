@@ -99,6 +99,26 @@ Any primitive can be translated by adding a `translate` block:
 }
 ```
 
+### Rotation
+
+Any primitive can be rotated by adding a `rotate` block. Angles are in degrees, applied in X → Y → Z order.
+
+```cfg
+{
+    axis = "Y"; position = 0;
+    material = { type = "flat"; color = { r = 100; g = 100; b = 200; }; };
+    rotate = { x = 0.0; y = 0.0; z = 30.0; };
+}
+```
+
+| Field | Type | Description |
+|---|---|---|
+| `x` | float | Rotation around the X axis in degrees |
+| `y` | float | Rotation around the Y axis in degrees |
+| `z` | float | Rotation around the Z axis in degrees |
+
+If both `rotate` and `translate` are present, rotation is applied first (local space), then translation (world space).
+
 ---
 
 ## Materials

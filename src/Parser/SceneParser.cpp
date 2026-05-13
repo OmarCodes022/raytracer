@@ -114,6 +114,13 @@ std::vector<std::unique_ptr<RayTracer::IPrimitive>> Parser::SceneParser::parsePr
             std::string ctx = key + "[" + std::to_string(i) + "]";
             auto mat  = parseMaterial(s, ctx);
             auto prim = factory->create(s, std::move(mat));
+
+            if (s.exists("rotate")) {
+                double rx = getDouble(s["rotate"], "x");
+                double ry = getDouble(s["rotate"], "y");
+                double rz = getDouble(s["rotate"], "z");
+                prim = std::make_unique<RayTracer::Rotation>(std::move(prim), rx, ry, rz);
+            }
             if (s.exists("translate")) {
                 double tx = getDouble(s["translate"], "x");
                 double ty = getDouble(s["translate"], "y");

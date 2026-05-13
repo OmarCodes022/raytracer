@@ -15,12 +15,14 @@ SRC = 	src/main.cpp 					   \
 		src/Math/Point3D.cpp 			   \
 		src/Math/Color.cpp 				   \
 		src/Math/Random.cpp                \
+		src/Math/Matrix3x3.cpp	\
 		src/RayTracer/Ray.cpp 			   \
 		src/RayTracer/Primitives/Sphere.cpp      \
 		src/RayTracer/Primitives/Plane.cpp       \
 		src/RayTracer/Primitives/Cylinder.cpp      \
 		src/RayTracer/Primitives/Cone.cpp       \
 		src/Transformation/Translation.cpp       \
+		src/Transformation/Rotation.cpp	\
 		src/Math/Rectangle3D.cpp           \
 		src/RayTracer/Camera.cpp 		   \
 		src/RayTracer/Lights/AmbientLight.cpp     \
