@@ -7,3 +7,6 @@ raytracer
 
 # obj
 *.o
+
+# render outputs at root
+output.ppm
