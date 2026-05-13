@@ -4,14 +4,33 @@ Scene files use the [libconfig++](https://hyperrealm.github.io/libconfig/) forma
 
 ---
 
+## Renderer
+
+Controls the path tracer quality. Optional — defaults are used if omitted.
+
+```cfg
+renderer:
+{
+    samples  = 64;
+    maxDepth = 8;
+};
+```
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `samples` | int | 64 | Rays fired per pixel — more = less noise, slower |
+| `maxDepth` | int | 8 | Max bounces per ray — stops infinite mirror recursion |
+
+---
+
 ## Camera
 
 ```cfg
 camera:
 {
-    resolution = { width = 1920; height = 1080; };
-    position   = { x = 0; y = 0; z = 0; };
-    rotation   = { x = 0.0; y = 0.0; z = 0.0; };
+    resolution  = { width = 1920; height = 1080; };
+    position    = { x = 0; y = 0; z = 0; };
+    rotation    = { x = 0.0; y = 0.0; z = 0.0; };
     fieldOfView = 72.0;
 };
 ```
@@ -84,18 +103,33 @@ Any primitive can be translated by adding a `translate` block:
 
 ## Materials
 
+All materials share a `color` field (RGB 0–255). The `type` field selects the scatter behavior.
+
 ### flat
 
-Uniform color, no texture. The default material type.
+Matte surface — scatters light in random directions. No reflection.
 
 ```cfg
-material = { type = "flat"; color = { r = 255; g = 64; b = 64; }; };
+material = { type = "flat"; color = { r = 220; g = 50; b = 50; }; };
 ```
 
 | Field | Type | Description |
 |---|---|---|
 | `type` | string | `"flat"` |
 | `color` | group | RGB values in [0, 255] |
+
+### metal
+
+Mirror surface — reflects rays in the exact mirror direction. No diffuse.
+
+```cfg
+material = { type = "metal"; color = { r = 200; g = 200; b = 200; }; };
+```
+
+| Field | Type | Description |
+|---|---|---|
+| `type` | string | `"metal"` |
+| `color` | group | RGB tint of the reflection [0, 255] |
 
 ---
 
@@ -128,35 +162,39 @@ lights:
 ## Full example
 
 ```cfg
+renderer:
+{
+    samples  = 64;
+    maxDepth = 8;
+};
+
 camera:
 {
-    resolution  = { width = 800; height = 800; };
-    position    = { x = 0; y = 0; z = 0; };
-    rotation    = { x = 0.0; y = 0.0; z = 0.0; };
-    fieldOfView = 72.0;
+    resolution  = { width = 1200; height = 800; };
+    position    = { x = 0; y = 1.5; z = 6; };
+    rotation    = { x = -8.0; y = 0.0; z = 0.0; };
+    fieldOfView = 65.0;
 };
 
 primitives:
 {
     spheres = (
-        {
-            x = 0; y = 0; z = -1; r = 0.5;
-            material = { type = "flat"; color = { r = 255; g = 64; b = 64; }; };
-        }
+        { x =  0;  y = 0; z = -2; r = 0.8;
+          material = { type = "flat";  color = { r = 220; g = 50;  b = 50;  }; }; },
+        { x = -2;  y = 0; z = -2; r = 0.5;
+          material = { type = "metal"; color = { r = 200; g = 200; b = 200; }; }; }
     );
     planes = (
-        {
-            axis = "Y"; position = -0.5;
-            material = { type = "flat"; color = { r = 100; g = 80; b = 60; }; };
-        }
+        { axis = "Y"; position = -1;
+          material = { type = "flat"; color = { r = 180; g = 180; b = 180; }; }; }
     );
 };
 
 lights:
 {
-    ambient = 0.2;
+    ambient = 0.15;
     directional = (
-        { x = -1; y = -2; z = -1; intensity = 0.8; }
+        { x = -1; y = -2; z = -1; intensity = 0.9; }
     );
 };
 ```
