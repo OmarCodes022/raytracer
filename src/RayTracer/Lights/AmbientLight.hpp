@@ -21,6 +21,8 @@ namespace RayTracer {
             const Math::Vector3D &normal,
             const IMaterial &material
         ) const override;
+
+        bool castsShadow() const override { return false; }
     };
 
 }

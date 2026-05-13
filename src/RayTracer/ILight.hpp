@@ -20,6 +20,9 @@ namespace RayTracer {
             const Math::Vector3D &normal,
             const IMaterial &material
         ) const = 0;
+
+        virtual bool           castsShadow()                           const { return false; }
+        virtual Math::Vector3D shadowDirection(const Math::Point3D &)  const { return {};    }
     };
 
 }

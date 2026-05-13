@@ -31,10 +31,25 @@ Math::Color RayTracer::Renderer::castRay(const Ray &ray, int depth) const
         return Math::Color(1, 1, 1) * (1.0 - t) + Math::Color(0.5, 0.7, 1.0) * t;
     }
 
-    // direct lighting
+    // direct lighting with shadow test
     Math::Color direct(0, 0, 0);
-    for (const auto &light : _scene.lights)
+    for (const auto &light : _scene.lights) {
+        if (light->castsShadow()) {
+            Math::Vector3D shadowDir = light->shadowDirection(closest->point);
+            Ray shadowRay(closest->point + closest->normal * 1e-4, shadowDir);
+            bool inShadow = false;
+            for (const auto &prim : _scene.primitives) {
+                auto hit = prim->hits(shadowRay);
+                if (hit && hit->t > 1e-4) {
+                    inShadow = true;
+                    break;
+                }
+            }
+            if (inShadow)
+                continue;
+        }
         direct += light->computeLight(closest->point, closest->normal, *closest->material);
+    }
 
     // indirect bounce
     auto sr = closest->material->scatter(ray, *closest);
