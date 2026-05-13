@@ -14,6 +14,7 @@ SRC = 	src/main.cpp 					   \
 		src/Math/Vector3D.cpp 			   \
 		src/Math/Point3D.cpp 			   \
 		src/Math/Color.cpp 				   \
+		src/Math/Random.cpp                \
 		src/RayTracer/Ray.cpp 			   \
 		src/RayTracer/Primitives/Sphere.cpp      \
 		src/RayTracer/Primitives/Plane.cpp       \
@@ -22,8 +23,10 @@ SRC = 	src/main.cpp 					   \
 		src/RayTracer/Camera.cpp 		   \
 		src/RayTracer/Lights/AmbientLight.cpp     \
 		src/RayTracer/Lights/DirectionalLight.cpp \
-		src/RayTracer/Scene.cpp            \
+		src/RayTracer/IMaterial.cpp        \
+		src/RayTracer/Renderer.cpp         \
 		src/RayTracer/Materials/FlatMaterial.cpp \
+		src/RayTracer/Materials/MetalMaterial.cpp \
 		src/Parser/SceneParser.cpp         \
 
 
