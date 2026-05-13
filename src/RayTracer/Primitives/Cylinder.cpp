@@ -17,11 +17,11 @@ std::optional<RayTracer::HitRecord> RayTracer::Cylinder::hits(const Ray &ray) co
 {
     Math::Vector3D distToOrigin = ray.origin - point;
 
-    double RayNormal = ray.direction.dot(normal);
-    double DistNormal = distToOrigin.dot(normal);
+    double rayNormal = ray.direction.dot(normal);
+    double distNormal = distToOrigin.dot(normal);
 
-    Math::Vector3D rayProj = ray.direction - normal * RayNormal;
-    Math::Vector3D distProj = distToOrigin - normal * DistNormal;
+    Math::Vector3D rayProj = ray.direction - normal * rayNormal;
+    Math::Vector3D distProj = distToOrigin - normal * distNormal;
 
     double a = rayProj.dot(rayProj);
     double b = 2.0 * rayProj.dot(distProj);

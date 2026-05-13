@@ -19,17 +19,15 @@ std::optional<RayTracer::HitRecord> RayTracer::Cone::hits(const Ray &ray) const
 
     double slope = radius / height;
     double slopeSq = slope * slope;
-    double RayNormal = ray.direction.dot(normal);
-    double distnormal = distToOrigin.dot(normal);
+    double rayNormal = ray.direction.dot(normal);
+    double distNormal = distToOrigin.dot(normal);
 
+    Math::Vector3D rayProj = ray.direction - normal * rayNormal;
+    Math::Vector3D distProj = distToOrigin - normal * distNormal;
 
-    Math::Vector3D rayProj = ray.direction - normal * RayNormal;
-    Math::Vector3D distProj = distToOrigin - normal * distnormal;
-
-
-    double a = rayProj.dot(rayProj) - slopeSq * (RayNormal * RayNormal);
-    double b = 2.0 * (rayProj.dot(distProj) - slopeSq * (RayNormal * distnormal));
-    double c = distProj.dot(distProj) - slopeSq * (distnormal * distnormal);
+    double a = rayProj.dot(rayProj) - slopeSq * (rayNormal * rayNormal);
+    double b = 2.0 * (rayProj.dot(distProj) - slopeSq * (rayNormal * distNormal));
+    double c = distProj.dot(distProj) - slopeSq * (distNormal * distNormal);
     double delta = (b * b) - (4.0 * a * c);
 
     if (delta < 0) {
