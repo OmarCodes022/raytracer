@@ -103,7 +103,7 @@ Any primitive can be translated by adding a `translate` block:
 
 ## Materials
 
-All materials share a `color` field (RGB 0–255). The `type` field selects the scatter behavior.
+The `type` field selects the material. All materials that take a color use RGB values in [0, 255].
 
 ### flat
 
@@ -115,12 +115,11 @@ material = { type = "flat"; color = { r = 220; g = 50; b = 50; }; };
 
 | Field | Type | Description |
 |---|---|---|
-| `type` | string | `"flat"` |
-| `color` | group | RGB values in [0, 255] |
+| `color` | group | Surface color |
 
 ### metal
 
-Mirror surface — reflects rays in the exact mirror direction. No diffuse.
+Mirror surface — reflects rays in the exact mirror direction. No diffuse component.
 
 ```cfg
 material = { type = "metal"; color = { r = 200; g = 200; b = 200; }; };
@@ -128,8 +127,51 @@ material = { type = "metal"; color = { r = 200; g = 200; b = 200; }; };
 
 | Field | Type | Description |
 |---|---|---|
-| `type` | string | `"metal"` |
-| `color` | group | RGB tint of the reflection [0, 255] |
+| `color` | group | RGB tint of the reflection |
+
+### glossy
+
+Partial reflector — probabilistic blend between matte and mirror. `reflectivity=0.0` is identical to flat, `1.0` is identical to metal.
+
+```cfg
+material = { type = "glossy"; color = { r = 220; g = 120; b = 40; }; reflectivity = 0.4; };
+```
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `color` | group | — | Surface color |
+| `reflectivity` | float | 0.3 | Mirror probability per bounce [0, 1] |
+
+### checker
+
+Procedural checkerboard texture — alternates two colors based on world-space X/Z position.
+
+```cfg
+material = {
+    type = "checker";
+    colorEven = { r = 240; g = 240; b = 240; };
+    colorOdd  = { r = 30;  g = 30;  b = 30;  };
+    scale = 1.0;
+};
+```
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `colorEven` | group | — | Color for even tiles |
+| `colorOdd` | group | — | Color for odd tiles |
+| `scale` | float | 1.0 | Tile size in world units |
+
+### glass
+
+Dielectric — refracts light using Snell's law. Reflects at grazing angles via Schlick approximation. Handles total internal reflection.
+
+```cfg
+material = { type = "glass"; ior = 1.5; };
+```
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `ior` | float | 1.5 | Index of refraction — `1.33` water, `1.5` glass, `2.4` diamond |
 
 ---
 
@@ -179,14 +221,16 @@ camera:
 primitives:
 {
     spheres = (
-        { x =  0;  y = 0; z = -2; r = 0.8;
-          material = { type = "flat";  color = { r = 220; g = 50;  b = 50;  }; }; },
-        { x = -2;  y = 0; z = -2; r = 0.5;
-          material = { type = "metal"; color = { r = 200; g = 200; b = 200; }; }; }
+        { x =  0; y = 0; z = -2; r = 0.8;
+          material = { type = "flat"; color = { r = 220; g = 50; b = 50; }; }; },
+        { x = -2; y = 0; z = -2; r = 0.5;
+          material = { type = "glass"; ior = 1.5; }; },
+        { x =  2; y = 0; z = -2; r = 0.5;
+          material = { type = "glossy"; color = { r = 220; g = 120; b = 40; }; reflectivity = 0.4; }; }
     );
     planes = (
         { axis = "Y"; position = -1;
-          material = { type = "flat"; color = { r = 180; g = 180; b = 180; }; }; }
+          material = { type = "checker"; colorEven = { r = 240; g = 240; b = 240; }; colorOdd = { r = 30; g = 30; b = 30; }; scale = 1.0; }; }
     );
 };
 

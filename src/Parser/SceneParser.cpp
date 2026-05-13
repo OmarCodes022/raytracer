@@ -9,6 +9,9 @@
 #include "ConfigHelper.hpp"
 #include "Factory/Materials/FlatMaterialFactory.hpp"
 #include "Factory/Materials/MetalMaterialFactory.hpp"
+#include "Factory/Materials/CheckerMaterialFactory.hpp"
+#include "Factory/Materials/GlossyMaterialFactory.hpp"
+#include "Factory/Materials/GlassMaterialFactory.hpp"
 #include "Factory/Primitives/SphereFactory.hpp"
 #include "Factory/Primitives/PlaneFactory.hpp"
 #include "Factory/Lights/DirectionalLightFactory.hpp"
@@ -31,6 +34,9 @@ Parser::SceneParser::SceneParser(const std::string &filename)
     }
     _materialFactories["flat"]     = std::make_unique<Factory::FlatMaterialFactory>();
     _materialFactories["metal"]    = std::make_unique<Factory::MetalMaterialFactory>();
+    _materialFactories["checker"]  = std::make_unique<Factory::CheckerMaterialFactory>();
+    _materialFactories["glossy"]   = std::make_unique<Factory::GlossyMaterialFactory>();
+    _materialFactories["glass"]    = std::make_unique<Factory::GlassMaterialFactory>();
     _primitiveFactories["spheres"] = std::make_unique<Factory::SphereFactory>();
     _primitiveFactories["planes"]  = std::make_unique<Factory::PlaneFactory>();
     _lightFactories["directional"] = std::make_unique<Factory::DirectionalLightFactory>();
