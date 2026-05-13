@@ -1,0 +1,23 @@
+/*
+** EPITECH PROJECT, 2026
+** raytracer
+** File description:
+** GlossyMaterial
+*/
+
+#include "GlossyMaterial.hpp"
+
+RayTracer::GlossyMaterial::GlossyMaterial(
+    const Math::Color &color, double reflectivity, double ambient, double diffuse)
+    : _color(color), _ambient(ambient), _diffuse(diffuse), _reflectivity(reflectivity)
+{
+}
+
+Math::Color RayTracer::GlossyMaterial::getColor(const Math::Point3D &) const
+{
+    return _color;
+}
+
+double RayTracer::GlossyMaterial::getAmbient()      const { return _ambient; }
+double RayTracer::GlossyMaterial::getDiffuse()      const { return _diffuse; }
+double RayTracer::GlossyMaterial::getReflectivity() const { return _reflectivity; }
