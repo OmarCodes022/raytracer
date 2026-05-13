@@ -9,14 +9,10 @@
 
 RayTracer::FlatMaterial::FlatMaterial(const Math::Color &color,
                                        double ambient,
-                                       double diffuse,
-                                       double specular,
-                                       double shininess)
+                                       double diffuse)
     : _color(color)
     , _ambient(ambient)
     , _diffuse(diffuse)
-    , _specular(specular)
-    , _shininess(shininess)
 {
 }
 
@@ -25,7 +21,6 @@ Math::Color RayTracer::FlatMaterial::getColor(const Math::Point3D &) const
     return _color;
 }
 
-double RayTracer::FlatMaterial::getAmbient()   const { return _ambient; }
-double RayTracer::FlatMaterial::getDiffuse()   const { return _diffuse; }
-double RayTracer::FlatMaterial::getSpecular()  const { return _specular; }
-double RayTracer::FlatMaterial::getShininess() const { return _shininess; }
+double RayTracer::FlatMaterial::getAmbient()      const { return _ambient; }
+double RayTracer::FlatMaterial::getDiffuse()      const { return _diffuse; }
+double RayTracer::FlatMaterial::getReflectivity() const { return 0.0; }
