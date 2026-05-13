@@ -15,6 +15,7 @@ SRC = 	src/main.cpp 					   \
 		src/Math/Point3D.cpp 			   \
 		src/Math/Color.cpp 				   \
 		src/Math/Random.cpp                \
+		src/Math/Matrix3x3.cpp	\
 		src/RayTracer/Ray.cpp 			   \
 		src/RayTracer/Primitives/Sphere.cpp      \
 		src/RayTracer/Primitives/Plane.cpp       \
