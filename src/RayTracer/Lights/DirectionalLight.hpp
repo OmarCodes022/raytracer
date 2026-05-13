@@ -22,6 +22,9 @@ namespace RayTracer {
             const Math::Vector3D &normal,
             const IMaterial &material
         ) const override;
+
+        bool           castsShadow()                            const override;
+        Math::Vector3D shadowDirection(const Math::Point3D &p)  const override;
     };
 
 }

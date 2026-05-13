@@ -13,6 +13,16 @@ RayTracer::DirectionalLight::DirectionalLight(const Math::Vector3D &direction, d
 {
 }
 
+bool RayTracer::DirectionalLight::castsShadow() const
+{
+    return true;
+}
+
+Math::Vector3D RayTracer::DirectionalLight::shadowDirection(const Math::Point3D &) const
+{
+    return direction.normalize() * -1.0;
+}
+
 Math::Color RayTracer::DirectionalLight::computeLight(
     const Math::Point3D &point,
     const Math::Vector3D &normal,
