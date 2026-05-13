@@ -20,6 +20,7 @@ SRC = 	src/main.cpp 					   \
 		src/RayTracer/Primitives/Sphere.cpp      \
 		src/RayTracer/Primitives/Plane.cpp       \
 		src/Transformation/Translation.cpp       \
+		src/Transformation/Rotation.cpp	\
 		src/Math/Rectangle3D.cpp           \
 		src/RayTracer/Camera.cpp 		   \
 		src/RayTracer/Lights/AmbientLight.cpp     \
