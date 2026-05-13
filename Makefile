@@ -40,6 +40,8 @@ SRC = 	src/main.cpp 					   \
 		src/RayTracer/Materials/GlassMaterial.cpp          \
 		src/Factory/Primitives/SphereFactory.cpp       \
 		src/Factory/Primitives/PlaneFactory.cpp        \
+		src/Factory/Primitives/CylinderFactory.cpp       \
+		src/Factory/Primitives/ConeFactory.cpp        \
 		src/Factory/Lights/DirectionalLightFactory.cpp \
 
 
