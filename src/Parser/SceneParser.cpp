@@ -14,6 +14,8 @@
 #include "Factory/Materials/GlassMaterialFactory.hpp"
 #include "Factory/Primitives/SphereFactory.hpp"
 #include "Factory/Primitives/PlaneFactory.hpp"
+#include "Factory/Primitives/CylinderFactory.hpp"
+#include "Factory/Primitives/ConeFactory.hpp"
 #include "Factory/Lights/DirectionalLightFactory.hpp"
 #include <stdexcept>
 #include <memory>
@@ -39,6 +41,8 @@ Parser::SceneParser::SceneParser(const std::string &filename)
     _materialFactories["glass"]    = std::make_unique<Factory::GlassMaterialFactory>();
     _primitiveFactories["spheres"] = std::make_unique<Factory::SphereFactory>();
     _primitiveFactories["planes"]  = std::make_unique<Factory::PlaneFactory>();
+    _primitiveFactories["cylinders"]  = std::make_unique<Factory::CylinderFactory>();
+    _primitiveFactories["cones"]  = std::make_unique<Factory::ConeFactory>();
     _lightFactories["directional"] = std::make_unique<Factory::DirectionalLightFactory>();
 }
 

@@ -19,6 +19,8 @@ SRC = 	src/main.cpp 					   \
 		src/RayTracer/Ray.cpp 			   \
 		src/RayTracer/Primitives/Sphere.cpp      \
 		src/RayTracer/Primitives/Plane.cpp       \
+		src/RayTracer/Primitives/Cylinder.cpp      \
+		src/RayTracer/Primitives/Cone.cpp       \
 		src/Transformation/Translation.cpp       \
 		src/Transformation/Rotation.cpp	\
 		src/Math/Rectangle3D.cpp           \
@@ -40,6 +42,8 @@ SRC = 	src/main.cpp 					   \
 		src/RayTracer/Materials/GlassMaterial.cpp          \
 		src/Factory/Primitives/SphereFactory.cpp       \
 		src/Factory/Primitives/PlaneFactory.cpp        \
+		src/Factory/Primitives/CylinderFactory.cpp       \
+		src/Factory/Primitives/ConeFactory.cpp        \
 		src/Factory/Lights/DirectionalLightFactory.cpp \
 
 

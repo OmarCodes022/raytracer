@@ -1,0 +1,54 @@
+/*
+** EPITECH PROJECT, 2026
+** raytracer
+** File description:
+** Cylinder
+*/
+
+#include "Cylinder.hpp"
+#include <cmath>
+
+RayTracer::Cylinder::Cylinder(const Math::Point3D &point, const Math::Vector3D &normal, std::unique_ptr<IMaterial> material, double radius, double height)
+    : point(point), normal(normal), material(std::move(material)), radius(radius), height(height)
+{
+}
+
+std::optional<RayTracer::HitRecord> RayTracer::Cylinder::hits(const Ray &ray) const
+{
+    Math::Vector3D distToOrigin = ray.origin - point;
+
+    double rayNormal = ray.direction.dot(normal);
+    double distNormal = distToOrigin.dot(normal);
+
+    Math::Vector3D rayProj = ray.direction - normal * rayNormal;
+    Math::Vector3D distProj = distToOrigin - normal * distNormal;
+
+    double a = rayProj.dot(rayProj);
+    double b = 2.0 * rayProj.dot(distProj);
+    double c = distProj.dot(distProj) - (radius * radius);
+
+    double delta = (b * b) - (4.0 * a * c);
+
+    if (delta < 0) {
+        return std::nullopt;
+    }
+
+    double sqrtDelta = std::sqrt(delta);
+    double t1 = (-b - sqrtDelta) / (2.0 * a);
+    double t2 = (-b + sqrtDelta) / (2.0 * a);
+
+    for (double t : {t1, t2}) {
+        if (t < 1e-4)
+            continue;
+
+        Math::Point3D hitPoint = ray.origin + ray.direction * t;
+        double hitHeight = (hitPoint - point).dot(normal);
+
+        if (hitHeight >= 0 && hitHeight <= height) {
+            Math::Point3D projectionOnAxis = point + normal * hitHeight;
+            Math::Vector3D hitNormal = (hitPoint - projectionOnAxis) / radius;
+            return HitRecord{t, hitPoint, hitNormal, material.get()};
+        }
+    }
+    return std::nullopt;
+}

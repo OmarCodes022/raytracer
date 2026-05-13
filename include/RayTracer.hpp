@@ -17,6 +17,8 @@
 #include "../src/RayTracer/Ray.hpp"
 #include "../src/RayTracer/Primitives/Sphere.hpp"
 #include "../src/RayTracer/Primitives/Plane.hpp"
+#include "../src/RayTracer/Primitives/Cylinder.hpp"
+#include "../src/RayTracer/Primitives/Cone.hpp"
 #include "../src/Transformation/Translation.hpp"
 #include "../src/RayTracer/Camera.hpp"
 #include "../src/RayTracer/Lights/AmbientLight.hpp"

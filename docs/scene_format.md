@@ -83,9 +83,57 @@ primitives:
 
 | Field | Type | Description |
 |---|---|---|
-| `axis` | string | `"X"`, `"Y"`, or `"Z"` — the axis the plane is perpendicular to |
+| `axis` | string | `"X"`, `"Y"`, or `"Z"` - the axis the plane is perpendicular to |
 | `position` | float | Position along the axis |
 | `material` | group | Surface material (see Materials) |
+
+### Cylinder
+
+```cfg
+primitives:
+{
+    cylinders = (
+        {
+            x = 0; y = -1; z = -2;
+            nx = 0; ny = 1; nz = 0;
+            radius = 0.7; height = 4.0;
+            material = { type = "flat"; color = { r = 50; g = 150; b = 220; }; };
+        }
+    );
+};
+```
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `x`, `y`, `z` | float | - | Base center position |
+| `nx`, `ny`, `nz` | float | `0, 1, 0` | Axis direction vector |
+| `radius` | float | - | Cylinder radius |
+| `height` | float | - | Cylinder height along axis |
+| `material` | group | - | Surface material (see Materials) |
+
+### Cone
+
+```cfg
+primitives:
+{
+    cones = (
+        {
+            x = 0; y = -1; z = -3;
+            nx = 0; ny = 1; nz = 0;
+            radius = 1.5; height = 3.5;
+            material = { type = "flat"; color = { r = 60; g = 180; b = 100; }; };
+        }
+    );
+};
+```
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `x`, `y`, `z` | float | - | Apex base position |
+| `nx`, `ny`, `nz` | float | `0, 1, 0` | Axis direction vector |
+| `radius` | float | - | Cone base radius |
+| `height` | float | - | Cone height along axis |
+| `material` | group | - | Surface material (see Materials) |
 
 ### Translation
 
