@@ -6,7 +6,7 @@ Scene files use the [libconfig++](https://hyperrealm.github.io/libconfig/) forma
 
 ## Renderer
 
-Controls the path tracer quality. Optional — defaults are used if omitted.
+Controls the path tracer quality. Optional - defaults are used if omitted.
 
 ```cfg
 renderer:
@@ -18,8 +18,8 @@ renderer:
 
 | Field | Type | Default | Description |
 |---|---|---|---|
-| `samples` | int | 64 | Rays fired per pixel — more = less noise, slower |
-| `maxDepth` | int | 8 | Max bounces per ray — stops infinite mirror recursion |
+| `samples` | int | 64 | Rays fired per pixel - more = less noise, slower |
+| `maxDepth` | int | 8 | Max bounces per ray - stops infinite mirror recursion |
 
 ---
 
@@ -175,7 +175,7 @@ The `type` field selects the material. All materials that take a color use RGB v
 
 ### flat
 
-Matte surface — scatters light in random directions. No reflection.
+Matte surface - scatters light in random directions. No reflection.
 
 ```cfg
 material = { type = "flat"; color = { r = 220; g = 50; b = 50; }; };
@@ -187,7 +187,7 @@ material = { type = "flat"; color = { r = 220; g = 50; b = 50; }; };
 
 ### metal
 
-Mirror surface — reflects rays in the exact mirror direction. No diffuse component.
+Mirror surface - reflects rays in the exact mirror direction. No diffuse component.
 
 ```cfg
 material = { type = "metal"; color = { r = 200; g = 200; b = 200; }; };
@@ -199,7 +199,7 @@ material = { type = "metal"; color = { r = 200; g = 200; b = 200; }; };
 
 ### glossy
 
-Partial reflector — probabilistic blend between matte and mirror. `reflectivity=0.0` is identical to flat, `1.0` is identical to metal.
+Partial reflector - probabilistic blend between matte and mirror. `reflectivity=0.0` is identical to flat, `1.0` is identical to metal.
 
 ```cfg
 material = { type = "glossy"; color = { r = 220; g = 120; b = 40; }; reflectivity = 0.4; };
@@ -207,12 +207,12 @@ material = { type = "glossy"; color = { r = 220; g = 120; b = 40; }; reflectivit
 
 | Field | Type | Default | Description |
 |---|---|---|---|
-| `color` | group | — | Surface color |
+| `color` | group | - | Surface color |
 | `reflectivity` | float | 0.3 | Mirror probability per bounce [0, 1] |
 
 ### checker
 
-Procedural checkerboard texture — alternates two colors based on world-space X/Z position.
+Procedural checkerboard texture - alternates two colors based on world-space X/Z position.
 
 ```cfg
 material = {
@@ -225,13 +225,13 @@ material = {
 
 | Field | Type | Default | Description |
 |---|---|---|---|
-| `colorEven` | group | — | Color for even tiles |
-| `colorOdd` | group | — | Color for odd tiles |
+| `colorEven` | group | - | Color for even tiles |
+| `colorOdd` | group | - | Color for odd tiles |
 | `scale` | float | 1.0 | Tile size in world units |
 
 ### glass
 
-Dielectric — refracts light using Snell's law. Reflects at grazing angles via Schlick approximation. Handles total internal reflection.
+Dielectric - refracts light using Snell's law. Reflects at grazing angles via Schlick approximation. Handles total internal reflection.
 
 ```cfg
 material = { type = "glass"; ior = 1.5; };
@@ -239,7 +239,7 @@ material = { type = "glass"; ior = 1.5; };
 
 | Field | Type | Default | Description |
 |---|---|---|---|
-| `ior` | float | 1.5 | Index of refraction — `1.33` water, `1.5` glass, `2.4` diamond |
+| `ior` | float | 1.5 | Index of refraction - `1.33` water, `1.5` glass, `2.4` diamond |
 
 ---
 
