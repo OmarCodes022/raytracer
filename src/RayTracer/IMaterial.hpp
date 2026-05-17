@@ -28,6 +28,8 @@ namespace RayTracer {
         virtual double getDiffuse()      const = 0;
         virtual double getReflectivity() const = 0;
 
+        virtual std::unique_ptr<IMaterial> clone() const = 0;
+
         // default: blends matte and mirror based on getReflectivity()
         virtual std::optional<ScatterRecord> scatter(const Ray &in, const HitRecord &hit) const;
     };

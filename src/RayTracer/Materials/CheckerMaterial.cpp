@@ -20,3 +20,8 @@ Math::Color RayTracer::CheckerMaterial::getColor(const Math::Point3D &point) con
     int iz = static_cast<int>(std::floor(point.z / _scale));
     return ((ix + iz) % 2 == 0) ? _even : _odd;
 }
+
+std::unique_ptr<RayTracer::IMaterial> RayTracer::CheckerMaterial::clone() const
+{
+    return std::make_unique<CheckerMaterial>(_even, _odd, _scale);
+}
