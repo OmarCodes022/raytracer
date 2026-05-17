@@ -6,6 +6,8 @@
 */
 
 #include "Rotation.hpp"
+#include <algorithm>
+#include <array>
 
 RayTracer::Rotation::Rotation(std::unique_ptr<IPrimitive> primitive, double angleX, double angleY, double angleZ) : _primitive(std::move(primitive))
 {
@@ -41,4 +43,36 @@ std::optional<RayTracer::HitRecord> RayTracer::Rotation::hits(const Ray &ray) co
         hit->normal = _rotation * hit->normal;
     }
     return hit;
+}
+
+std::optional<RayTracer::AABB> RayTracer::Rotation::boundingBox() const
+{
+    auto childBox = _primitive->boundingBox();
+    if (!childBox)
+        return std::nullopt;
+
+    const Math::Point3D &lo = childBox->min;
+    const Math::Point3D &hi = childBox->max;
+
+    std::array<Math::Vector3D, 8> corners = {{
+        {lo.x, lo.y, lo.z}, {hi.x, lo.y, lo.z},
+        {lo.x, hi.y, lo.z}, {lo.x, lo.y, hi.z},
+        {hi.x, hi.y, lo.z}, {hi.x, lo.y, hi.z},
+        {lo.x, hi.y, hi.z}, {hi.x, hi.y, hi.z}
+    }};
+
+    Math::Vector3D first = _rotation * corners[0];
+    Math::Point3D newMin(first.x, first.y, first.z);
+    Math::Point3D newMax(first.x, first.y, first.z);
+
+    for (size_t i = 1; i < 8; i++) {
+        Math::Vector3D r = _rotation * corners[i];
+        newMin.x = std::min(newMin.x, r.x);
+        newMin.y = std::min(newMin.y, r.y);
+        newMin.z = std::min(newMin.z, r.z);
+        newMax.x = std::max(newMax.x, r.x);
+        newMax.y = std::max(newMax.y, r.y);
+        newMax.z = std::max(newMax.z, r.z);
+    }
+    return AABB{newMin, newMax};
 }

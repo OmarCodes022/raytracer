@@ -24,3 +24,11 @@ std::optional<RayTracer::HitRecord> RayTracer::Translation::hits(const Ray &ray)
     }
     return hit;
 }
+
+std::optional<RayTracer::AABB> RayTracer::Translation::boundingBox() const
+{
+    auto box = _primitive->boundingBox();
+    if (!box)
+        return std::nullopt;
+    return AABB{box->min + _offset, box->max + _offset};
+}

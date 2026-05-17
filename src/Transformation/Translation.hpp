@@ -14,6 +14,7 @@ namespace RayTracer {
     public:
         Translation(std::unique_ptr<IPrimitive> primitive, const Math::Vector3D &offset);
         std::optional<HitRecord> hits(const Ray &ray) const override;
+        std::optional<AABB>      boundingBox()        const override;
 
     private:
         std::unique_ptr<IPrimitive> _primitive;

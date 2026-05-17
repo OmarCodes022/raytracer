@@ -20,5 +20,6 @@ namespace RayTracer {
         public:
             Rotation(std::unique_ptr<IPrimitive> primitive, double angleX, double angleY, double angleZ);
             std::optional<HitRecord> hits(const Ray &ray) const override;
+            std::optional<AABB>      boundingBox()        const override;
     };
 }
