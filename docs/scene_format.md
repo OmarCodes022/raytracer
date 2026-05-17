@@ -135,6 +135,29 @@ primitives:
 | `height` | float | - | Cone height along axis |
 | `material` | group | - | Surface material (see Materials) |
 
+### Triangle
+
+```cfg
+primitives:
+{
+    triangles = (
+        {
+            x1 = -1.0; y1 = -1.0; z1 = 0.0;
+            x2 =  1.0; y2 = -1.0; z2 = 0.0;
+            x3 =  0.0; y3 =  1.0; z3 = 0.0;
+            material = { type = "flat"; color = { r = 100; g = 200; b = 255; }; };
+        }
+    );
+};
+```
+
+| Field | Type | Description |
+|---|---|---|
+| `x1`, `y1`, `z1` | float | First vertex position |
+| `x2`, `y2`, `z2` | float | Second vertex position |
+| `x3`, `y3`, `z3` | float | Third vertex position |
+| `material` | group | Surface material (see Materials) |
+
 ### Translation
 
 Any primitive can be translated by adding a `translate` block:
