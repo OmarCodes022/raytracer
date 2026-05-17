@@ -48,7 +48,8 @@ Math::Color RayTracer::Renderer::castRay(const Ray &ray, int depth) const
             if (inShadow)
                 continue;
         }
-        direct += light->computeLight(closest->point, closest->normal, *closest->material);
+        Math::Vector3D viewDir = (ray.origin - closest->point).normalize();
+        direct += light->computeLight(closest->point, closest->normal, *closest->material, viewDir);
     }
 
     // indirect bounce

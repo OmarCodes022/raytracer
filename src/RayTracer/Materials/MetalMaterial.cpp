@@ -8,8 +8,8 @@
 #include "MetalMaterial.hpp"
 
 
-RayTracer::MetalMaterial::MetalMaterial(const Math::Color &color)
-    : _color(color)
+RayTracer::MetalMaterial::MetalMaterial(const Math::Color &color, double specular, double shininess)
+    : _color(color), _specular(specular), _shininess(shininess)
 {
 }
 
@@ -24,5 +24,5 @@ double RayTracer::MetalMaterial::getReflectivity() const { return 1.0; }
 
 std::unique_ptr<RayTracer::IMaterial> RayTracer::MetalMaterial::clone() const
 {
-    return std::make_unique<MetalMaterial>(_color);
+    return std::make_unique<MetalMaterial>(_color, _specular, _shininess);
 }
