@@ -139,6 +139,37 @@ std::vector<std::unique_ptr<RayTracer::IPrimitive>> Parser::SceneParser::parsePr
         }
     }
 
+    if (primNode.exists("imports")) {
+        const libconfig::Setting &list = primNode["imports"];
+        for (int i = 0; i < list.getLength(); i++) {
+            const libconfig::Setting &s = list[i];
+            std::string ctx = "import[" + std::to_string(i) + "]";
+            require(s, "file", ctx.c_str());
+            std::string path;
+            s.lookupValue("file", path);
+
+            SceneParser subParser(path);
+            auto subPrims = subParser.parsePrimitives();
+
+            for (auto &p : subPrims) {
+                if (s.exists("rotate")) {
+                    double rx = getDouble(s["rotate"], "x");
+                    double ry = getDouble(s["rotate"], "y");
+                    double rz = getDouble(s["rotate"], "z");
+                    p = std::make_unique<RayTracer::Rotation>(std::move(p), rx, ry, rz);
+                }
+                if (s.exists("translate")) {
+                    double tx = getDouble(s["translate"], "x");
+                    double ty = getDouble(s["translate"], "y");
+                    double tz = getDouble(s["translate"], "z");
+                    p = std::make_unique<RayTracer::Translation>(
+                        std::move(p), Math::Vector3D(tx, ty, tz));
+                }
+                primitives.push_back(std::move(p));
+            }
+        }
+    }
+
     if (primNode.exists("meshes")) {
         const libconfig::Setting &list = primNode["meshes"];
         for (int i = 0; i < list.getLength(); i++) {
