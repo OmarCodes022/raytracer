@@ -18,6 +18,7 @@
 #include "Factory/Primitives/ConeFactory.hpp"
 #include "Factory/Primitives/TriangleFactory.hpp"
 #include "Factory/Lights/DirectionalLightFactory.hpp"
+#include "ObjLoader.hpp"
 #include <stdexcept>
 #include <memory>
 
@@ -133,6 +134,21 @@ std::vector<std::unique_ptr<RayTracer::IPrimitive>> Parser::SceneParser::parsePr
             } else {
                 primitives.push_back(std::move(prim));
             }
+        }
+    }
+
+    if (primNode.exists("meshes")) {
+        const libconfig::Setting &list = primNode["meshes"];
+        for (int i = 0; i < list.getLength(); i++) {
+            const libconfig::Setting &s = list[i];
+            std::string ctx = "mesh[" + std::to_string(i) + "]";
+            require(s, "file", ctx.c_str());
+            std::string path;
+            s.lookupValue("file", path);
+            auto mat  = parseMaterial(s, ctx);
+            auto tris = Parser::loadObj(path, std::move(mat));
+            for (auto &tri : tris)
+                primitives.push_back(std::move(tri));
         }
     }
 
