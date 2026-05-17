@@ -147,8 +147,23 @@ std::vector<std::unique_ptr<RayTracer::IPrimitive>> Parser::SceneParser::parsePr
             s.lookupValue("file", path);
             auto mat  = parseMaterial(s, ctx);
             auto tris = Parser::loadObj(path, std::move(mat));
-            for (auto &tri : tris)
+
+            for (auto &tri : tris) {
+                if (s.exists("rotate")) {
+                    double rx = getDouble(s["rotate"], "x");
+                    double ry = getDouble(s["rotate"], "y");
+                    double rz = getDouble(s["rotate"], "z");
+                    tri = std::make_unique<RayTracer::Rotation>(std::move(tri), rx, ry, rz);
+                }
+                if (s.exists("translate")) {
+                    double tx = getDouble(s["translate"], "x");
+                    double ty = getDouble(s["translate"], "y");
+                    double tz = getDouble(s["translate"], "z");
+                    tri = std::make_unique<RayTracer::Translation>(
+                        std::move(tri), Math::Vector3D(tx, ty, tz));
+                }
                 primitives.push_back(std::move(tri));
+            }
         }
     }
 
