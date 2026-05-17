@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2026
 ** raytracer
 ** File description:
-** Plane
+** Triangle
 */
 
 #include "Triangle.hpp"
@@ -54,5 +54,8 @@ std::optional<RayTracer::HitRecord> RayTracer::Triangle::hits(const Ray &ray) co
     Math::Vector3D rawNormal = cross(edge1, edge2);
     double len = std::sqrt(rawNormal.dot(rawNormal));
     Math::Vector3D normal = (len > 0) ? rawNormal / len : rawNormal;
+    // Flip normal if ray hits from behind
+    if (ray.direction.dot(normal) > 0)
+        normal = normal * -1.0;
     return HitRecord{t, point, normal, material.get()};
 }

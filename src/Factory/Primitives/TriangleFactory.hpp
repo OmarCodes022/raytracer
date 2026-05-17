@@ -1,9 +1,8 @@
-
 /*
 ** EPITECH PROJECT, 2026
 ** raytracer
 ** File description:
-** SphereFactory
+** TriangleFactory
 */
 
 #pragma once
@@ -16,4 +15,5 @@ namespace Factory {
         std::unique_ptr<RayTracer::IPrimitive> create(
             const libconfig::Setting &s, std::unique_ptr<RayTracer::IMaterial> mat) const override;
     };
+
 }

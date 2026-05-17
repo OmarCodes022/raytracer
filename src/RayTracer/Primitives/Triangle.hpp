@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2026
 ** raytracer
 ** File description:
-** Sphere
+** Triangle
 */
 
 #pragma once
@@ -19,8 +19,10 @@ namespace RayTracer {
         std::unique_ptr<IMaterial> material;
 
         Triangle(const Math::Point3D &v0, const Math::Point3D &v1, const Math::Point3D &v2, std::unique_ptr<IMaterial> material);
-        Math::Vector3D cross(const Math::Vector3D &a, const Math::Vector3D &b) const;
         std::optional<HitRecord> hits(const Ray &ray) const override;
+
+    private:
+        Math::Vector3D cross(const Math::Vector3D &a, const Math::Vector3D &b) const;
     };
 
 }

@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2026
 ** raytracer
 ** File description:
-** SphereFactory
+** TriangleFactory
 */
 
 #include "TriangleFactory.hpp"
