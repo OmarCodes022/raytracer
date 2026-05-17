@@ -6,6 +6,7 @@
 */
 
 #include "Triangle.hpp"
+#include <algorithm>
 #include <cmath>
 
 RayTracer::Triangle::Triangle(const Math::Point3D &v0, const Math::Point3D &v1, const Math::Point3D &v2, std::unique_ptr<IMaterial> material)
@@ -58,4 +59,21 @@ std::optional<RayTracer::HitRecord> RayTracer::Triangle::hits(const Ray &ray) co
     if (ray.direction.dot(normal) > 0)
         normal = normal * -1.0;
     return HitRecord{t, point, normal, material.get()};
+}
+
+std::optional<RayTracer::AABB> RayTracer::Triangle::boundingBox() const
+{
+    constexpr double pad = 1e-4;
+    return AABB{
+        Math::Point3D(
+            std::min({v0.x, v1.x, v2.x}) - pad,
+            std::min({v0.y, v1.y, v2.y}) - pad,
+            std::min({v0.z, v1.z, v2.z}) - pad
+        ),
+        Math::Point3D(
+            std::max({v0.x, v1.x, v2.x}) + pad,
+            std::max({v0.y, v1.y, v2.y}) + pad,
+            std::max({v0.z, v1.z, v2.z}) + pad
+        )
+    };
 }

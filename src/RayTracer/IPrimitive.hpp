@@ -9,6 +9,7 @@
 #include "Math.hpp"
 #include "Ray.hpp"
 #include "IMaterial.hpp"
+#include "AABB.hpp"
 #include <optional>
 
 namespace RayTracer {
@@ -25,6 +26,7 @@ namespace RayTracer {
         virtual ~IPrimitive() = default;
 
         virtual std::optional<HitRecord> hits(const Ray &ray) const = 0;
+        virtual std::optional<AABB>      boundingBox()        const { return std::nullopt; }
     };
 
 }

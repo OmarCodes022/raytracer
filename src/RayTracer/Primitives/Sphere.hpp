@@ -19,6 +19,7 @@ namespace RayTracer {
 
         Sphere(const Math::Point3D &center, double radius, std::unique_ptr<IMaterial> material);
         std::optional<HitRecord> hits(const Ray &ray) const override;
+        std::optional<AABB>      boundingBox()        const override;
     };
 
 }

@@ -6,6 +6,7 @@
 */
 
 #include "Cylinder.hpp"
+#include <algorithm>
 #include <cmath>
 
 RayTracer::Cylinder::Cylinder(const Math::Point3D &point, const Math::Vector3D &normal, std::unique_ptr<IMaterial> material, double radius, double height)
@@ -77,4 +78,16 @@ std::optional<RayTracer::HitRecord> RayTracer::Cylinder::hits(const Ray &ray) co
     keep(checkDisk(point + normal * height, normal, radius));
 
     return closest;
+}
+
+std::optional<RayTracer::AABB> RayTracer::Cylinder::boundingBox() const
+{
+    Math::Point3D top = point + normal * height;
+    double rx = radius * std::sqrt(std::max(0.0, 1.0 - normal.x * normal.x));
+    double ry = radius * std::sqrt(std::max(0.0, 1.0 - normal.y * normal.y));
+    double rz = radius * std::sqrt(std::max(0.0, 1.0 - normal.z * normal.z));
+    return AABB{
+        Math::Point3D(std::min(point.x, top.x) - rx, std::min(point.y, top.y) - ry, std::min(point.z, top.z) - rz),
+        Math::Point3D(std::max(point.x, top.x) + rx, std::max(point.y, top.y) + ry, std::max(point.z, top.z) + rz)
+    };
 }

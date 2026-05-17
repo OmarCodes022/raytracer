@@ -6,6 +6,7 @@
 */
 
 #include "Cone.hpp"
+#include <algorithm>
 #include <cmath>
 
 RayTracer::Cone::Cone(const Math::Point3D &point, const Math::Vector3D &normal, std::unique_ptr<IMaterial> material, double radius, double height)
@@ -85,4 +86,17 @@ std::optional<RayTracer::HitRecord> RayTracer::Cone::hits(const Ray &ray) const
     keep(checkDisk(point + normal * height, normal, radius));
 
     return closest;
+}
+
+std::optional<RayTracer::AABB> RayTracer::Cone::boundingBox() const
+{
+    Math::Point3D apex = point;
+    Math::Point3D base = point + normal * height;
+    double rx = radius * std::sqrt(std::max(0.0, 1.0 - normal.x * normal.x));
+    double ry = radius * std::sqrt(std::max(0.0, 1.0 - normal.y * normal.y));
+    double rz = radius * std::sqrt(std::max(0.0, 1.0 - normal.z * normal.z));
+    return AABB{
+        Math::Point3D(std::min(apex.x, base.x) - rx, std::min(apex.y, base.y) - ry, std::min(apex.z, base.z) - rz),
+        Math::Point3D(std::max(apex.x, base.x) + rx, std::max(apex.y, base.y) + ry, std::max(apex.z, base.z) + rz)
+    };
 }

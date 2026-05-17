@@ -36,3 +36,9 @@ std::optional<RayTracer::HitRecord> RayTracer::Sphere::hits(const Ray &ray) cons
 
     return HitRecord{t, point, normal, material.get()};
 }
+
+std::optional<RayTracer::AABB> RayTracer::Sphere::boundingBox() const
+{
+    Math::Vector3D r(radius, radius, radius);
+    return AABB{center - r, center + r};
+}

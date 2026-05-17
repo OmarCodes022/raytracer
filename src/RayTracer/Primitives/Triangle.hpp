@@ -20,6 +20,7 @@ namespace RayTracer {
 
         Triangle(const Math::Point3D &v0, const Math::Point3D &v1, const Math::Point3D &v2, std::unique_ptr<IMaterial> material);
         std::optional<HitRecord> hits(const Ray &ray) const override;
+        std::optional<AABB>      boundingBox()        const override;
 
     private:
         Math::Vector3D cross(const Math::Vector3D &a, const Math::Vector3D &b) const;
