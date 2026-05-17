@@ -39,9 +39,11 @@ SRC = 	src/main.cpp 					   \
 		src/Factory/Materials/CheckerMaterialFactory.cpp   \
 		src/Factory/Materials/GlossyMaterialFactory.cpp    \
 		src/Factory/Materials/GlassMaterialFactory.cpp     \
+		src/Factory/Materials/PerlinMaterialFactory.cpp    \
 		src/RayTracer/Materials/CheckerMaterial.cpp        \
 		src/RayTracer/Materials/GlossyMaterial.cpp         \
 		src/RayTracer/Materials/GlassMaterial.cpp          \
+		src/RayTracer/Materials/PerlinMaterial.cpp         \
 		src/Factory/Primitives/SphereFactory.cpp       \
 		src/Factory/Primitives/PlaneFactory.cpp        \
 		src/Factory/Primitives/CylinderFactory.cpp       \

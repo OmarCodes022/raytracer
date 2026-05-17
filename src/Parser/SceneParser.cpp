@@ -12,6 +12,7 @@
 #include "Factory/Materials/CheckerMaterialFactory.hpp"
 #include "Factory/Materials/GlossyMaterialFactory.hpp"
 #include "Factory/Materials/GlassMaterialFactory.hpp"
+#include "Factory/Materials/PerlinMaterialFactory.hpp"
 #include "Factory/Primitives/SphereFactory.hpp"
 #include "Factory/Primitives/PlaneFactory.hpp"
 #include "Factory/Primitives/CylinderFactory.hpp"
@@ -41,6 +42,7 @@ Parser::SceneParser::SceneParser(const std::string &filename)
     _materialFactories["checker"]  = std::make_unique<Factory::CheckerMaterialFactory>();
     _materialFactories["glossy"]   = std::make_unique<Factory::GlossyMaterialFactory>();
     _materialFactories["glass"]    = std::make_unique<Factory::GlassMaterialFactory>();
+    _materialFactories["perlin"]   = std::make_unique<Factory::PerlinMaterialFactory>();
     _primitiveFactories["spheres"] = std::make_unique<Factory::SphereFactory>();
     _primitiveFactories["planes"]  = std::make_unique<Factory::PlaneFactory>();
     _primitiveFactories["cylinders"]  = std::make_unique<Factory::CylinderFactory>();
