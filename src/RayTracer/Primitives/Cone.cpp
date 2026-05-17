@@ -15,6 +15,25 @@ RayTracer::Cone::Cone(const Math::Point3D &point, const Math::Vector3D &normal, 
 
 std::optional<RayTracer::HitRecord> RayTracer::Cone::hits(const Ray &ray) const
 {
+    std::optional<HitRecord> closest = std::nullopt;
+    auto keep = [&](std::optional<HitRecord> h) {
+        if (h && (!closest || h->t < closest->t)) closest = h;
+    };
+
+    auto checkDisk = [&](const Math::Point3D &center, const Math::Vector3D &capNormal, double r)
+        -> std::optional<HitRecord>
+    {
+        double denom = ray.direction.dot(capNormal);
+        if (std::abs(denom) < 1e-8) return std::nullopt;
+        double t = (center - ray.origin).dot(capNormal) / denom;
+        if (t < 1e-4) return std::nullopt;
+        Math::Point3D hp = ray.origin + ray.direction * t;
+        Math::Vector3D diff = hp - center;
+        if (diff.dot(diff) > r * r) return std::nullopt;
+        Math::Vector3D n = (denom > 0 ? capNormal * -1.0 : capNormal);
+        return HitRecord{t, hp, n, material.get()};
+    };
+
     Math::Vector3D distToOrigin = ray.origin - point;
 
     double slope = radius / height;
@@ -30,30 +49,28 @@ std::optional<RayTracer::HitRecord> RayTracer::Cone::hits(const Ray &ray) const
     double c = distProj.dot(distProj) - slopeSq * (distNormal * distNormal);
     double delta = (b * b) - (4.0 * a * c);
 
-    if (delta < 0) {
-        return std::nullopt;
-    }
+    if (delta >= 0) {
+        double sqrtDelta = std::sqrt(delta);
+        double t1 = (-b - sqrtDelta) / (2.0 * a);
+        double t2 = (-b + sqrtDelta) / (2.0 * a);
 
-    double sqrtDelta = std::sqrt(delta);
-    double t1 = (-b - sqrtDelta) / (2.0 * a);
-    double t2 = (-b + sqrtDelta) / (2.0 * a);
-
-    for (double t : {t1, t2}) {
-        if (t < 1e-4)
-            continue;
-
-        Math::Point3D hitPoint = ray.origin + ray.direction * t;
-        double hitHeight = (hitPoint - point).dot(normal);
-
-        if (hitHeight >= 0 && hitHeight <= height) {
-            Math::Vector3D radialVec = hitPoint - (point + normal * hitHeight);
-            double r = std::sqrt(radialVec.dot(radialVec));
-            Math::Vector3D unitRadial = (r > 1e-6) ? (radialVec / r) : radialVec;
-            Math::Vector3D normalDir = unitRadial - normal * slope;
-            double n = std::sqrt(normalDir.dot(normalDir));
-            Math::Vector3D final = normalDir / n;
-            return HitRecord{t, hitPoint, final, material.get()};
+        for (double t : {t1, t2}) {
+            if (t < 1e-4) continue;
+            Math::Point3D hitPoint = ray.origin + ray.direction * t;
+            double hitHeight = (hitPoint - point).dot(normal);
+            if (hitHeight >= 0 && hitHeight <= height) {
+                Math::Vector3D radialVec = hitPoint - (point + normal * hitHeight);
+                double r = std::sqrt(radialVec.dot(radialVec));
+                Math::Vector3D unitRadial = (r > 1e-6) ? (radialVec / r) : radialVec;
+                Math::Vector3D normalDir = unitRadial - normal * slope;
+                double n = std::sqrt(normalDir.dot(normalDir));
+                Math::Vector3D finalNormal = normalDir / n;
+                keep(HitRecord{t, hitPoint, finalNormal, material.get()});
+            }
         }
     }
-    return std::nullopt;
+
+    keep(checkDisk(point + normal * height, normal, radius));
+
+    return closest;
 }
