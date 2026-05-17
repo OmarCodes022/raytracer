@@ -6,11 +6,21 @@
 */
 
 #include "Renderer.hpp"
+#include "BVH.hpp"
 #include "../Math/Random.hpp"
 
 RayTracer::Renderer::Renderer(const Scene &scene, int samples, int maxDepth)
     : _scene(scene), _samples(samples), _maxDepth(maxDepth)
 {
+    std::vector<const IPrimitive *> bounded;
+    for (const auto &p : _scene.primitives) {
+        if (p->boundingBox())
+            bounded.push_back(p.get());
+        else
+            _unbounded.push_back(p.get());
+    }
+    if (!bounded.empty())
+        _bvh = std::make_unique<BVH>(bounded, 0, bounded.size());
 }
 
 Math::Color RayTracer::Renderer::castRay(const Ray &ray, int depth) const
@@ -19,11 +29,11 @@ Math::Color RayTracer::Renderer::castRay(const Ray &ray, int depth) const
         return Math::Color(0, 0, 0);
 
     std::optional<HitRecord> closest;
-    for (const auto &primitive : _scene.primitives) {
-        auto hit = primitive->hits(ray);
-        if (hit && (!closest || hit->t < closest->t))
-            closest = hit;
-    }
+    auto keep = [&](std::optional<HitRecord> h) {
+        if (h && (!closest || h->t < closest->t)) closest = h;
+    };
+    if (_bvh) keep(_bvh->hits(ray));
+    for (const auto *p : _unbounded) keep(p->hits(ray));
 
     if (!closest) {
         // sky gradient background
@@ -38,11 +48,12 @@ Math::Color RayTracer::Renderer::castRay(const Ray &ray, int depth) const
             Math::Vector3D shadowDir = light->shadowDirection(closest->point);
             Ray shadowRay(closest->point + closest->normal * 1e-4, shadowDir);
             bool inShadow = false;
-            for (const auto &prim : _scene.primitives) {
-                auto hit = prim->hits(shadowRay);
-                if (hit && hit->t > 1e-4) {
-                    inShadow = true;
-                    break;
+            if (_bvh && _bvh->hits(shadowRay))
+                inShadow = true;
+            if (!inShadow) {
+                for (const auto *p : _unbounded) {
+                    auto hit = p->hits(shadowRay);
+                    if (hit && hit->t > 1e-4) { inShadow = true; break; }
                 }
             }
             if (inShadow)

@@ -7,7 +7,10 @@
 
 #pragma once
 #include <ostream>
+#include <vector>
+#include <memory>
 #include "Scene.hpp"
+#include "IPrimitive.hpp"
 
 namespace RayTracer {
 
@@ -23,6 +26,9 @@ namespace RayTracer {
         const Scene &_scene;
         int _samples;
         int _maxDepth;
+
+        std::unique_ptr<IPrimitive> _bvh;
+        std::vector<const IPrimitive *> _unbounded;
     };
 
 }

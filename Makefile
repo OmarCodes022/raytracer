@@ -29,6 +29,8 @@ SRC = 	src/main.cpp 					   \
 		src/RayTracer/Lights/AmbientLight.cpp     \
 		src/RayTracer/Lights/DirectionalLight.cpp \
 		src/RayTracer/IMaterial.cpp        \
+		src/RayTracer/AABB.cpp             \
+		src/RayTracer/BVH.cpp              \
 		src/RayTracer/Renderer.cpp         \
 		src/RayTracer/Materials/FlatMaterial.cpp \
 		src/RayTracer/Materials/MetalMaterial.cpp \
