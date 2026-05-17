@@ -33,6 +33,7 @@ SRC = 	src/main.cpp 					   \
 		src/RayTracer/Materials/FlatMaterial.cpp \
 		src/RayTracer/Materials/MetalMaterial.cpp \
 		src/Parser/SceneParser.cpp         \
+		src/Parser/ObjLoader.cpp           \
 		src/Factory/Materials/FlatMaterialFactory.cpp      \
 		src/Factory/Materials/MetalMaterialFactory.cpp     \
 		src/Factory/Materials/CheckerMaterialFactory.cpp   \

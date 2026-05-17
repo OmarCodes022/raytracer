@@ -19,6 +19,7 @@ namespace RayTracer {
         double getAmbient()      const override;
         double getDiffuse()      const override;
         double getReflectivity() const override;
+        std::unique_ptr<IMaterial> clone() const override;
 
     private:
         Math::Color _color;

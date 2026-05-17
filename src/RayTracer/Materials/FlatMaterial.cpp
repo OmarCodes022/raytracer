@@ -24,3 +24,8 @@ Math::Color RayTracer::FlatMaterial::getColor(const Math::Point3D &) const
 double RayTracer::FlatMaterial::getAmbient()      const { return _ambient; }
 double RayTracer::FlatMaterial::getDiffuse()      const { return _diffuse; }
 double RayTracer::FlatMaterial::getReflectivity() const { return 0.0; }
+
+std::unique_ptr<RayTracer::IMaterial> RayTracer::FlatMaterial::clone() const
+{
+    return std::make_unique<FlatMaterial>(_color, _ambient, _diffuse);
+}

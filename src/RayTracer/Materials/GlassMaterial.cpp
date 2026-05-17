@@ -42,3 +42,8 @@ std::optional<RayTracer::ScatterRecord> RayTracer::GlassMaterial::scatter(
     Math::Point3D origin = hit.point + hit.normal * (sign * 1e-4);
     return ScatterRecord{ Ray(origin, dir), Math::Color(1, 1, 1) };
 }
+
+std::unique_ptr<RayTracer::IMaterial> RayTracer::GlassMaterial::clone() const
+{
+    return std::make_unique<GlassMaterial>(_ior);
+}

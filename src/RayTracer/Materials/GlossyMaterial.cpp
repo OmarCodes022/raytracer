@@ -21,3 +21,8 @@ Math::Color RayTracer::GlossyMaterial::getColor(const Math::Point3D &) const
 double RayTracer::GlossyMaterial::getAmbient()      const { return _ambient; }
 double RayTracer::GlossyMaterial::getDiffuse()      const { return _diffuse; }
 double RayTracer::GlossyMaterial::getReflectivity() const { return _reflectivity; }
+
+std::unique_ptr<RayTracer::IMaterial> RayTracer::GlossyMaterial::clone() const
+{
+    return std::make_unique<GlossyMaterial>(_color, _reflectivity, _ambient, _diffuse);
+}
