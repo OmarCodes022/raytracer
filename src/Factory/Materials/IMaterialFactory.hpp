@@ -8,7 +8,7 @@
 #pragma once
 #include <memory>
 #include <libconfig.h++>
-#include "RayTracer/IMaterial.hpp"
+#include "RayTracer/Materials/IMaterial.hpp"
 
 namespace Factory {
 

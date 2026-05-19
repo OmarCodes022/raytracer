@@ -7,7 +7,7 @@
 
 #pragma once
 #include "Math.hpp"
-#include "Ray.hpp"
+#include "RayTracer/Ray.hpp"
 #include <optional>
 
 namespace RayTracer {
@@ -27,6 +27,8 @@ namespace RayTracer {
         virtual double getAmbient()      const = 0;
         virtual double getDiffuse()      const = 0;
         virtual double getReflectivity() const = 0;
+        virtual double getSpecular()     const { return 0.0;  }
+        virtual double getShininess()    const { return 32.0; }
 
         virtual std::unique_ptr<IMaterial> clone() const = 0;
 

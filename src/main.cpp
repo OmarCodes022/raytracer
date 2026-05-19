@@ -9,6 +9,7 @@
 #include "RayTracer.hpp"
 #include "Parser/SceneParser.hpp"
 #include <iostream>
+#include <fstream>
 
 static void usage(const char *prog)
 {
@@ -35,6 +36,11 @@ int main(int argc, char *argv[])
         scene.lights     = parser.parseLights();
         auto cfg = parser.parseRenderer();
         RayTracer::Renderer renderer(scene, cfg.samples, cfg.maxDepth);
+
+        std::ofstream previewFile("preview.ppm");
+        renderer.renderPreview(previewFile);
+        std::cerr << "Preview written to preview.ppm\n";
+
         renderer.render(std::cout);
     } catch (const std::exception &e) {
         std::cerr << "Error: " << e.what() << "\n";

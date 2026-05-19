@@ -12,9 +12,9 @@
 #include <map>
 #include <libconfig.h++>
 #include "RayTracer.hpp"
-#include "Factory/IMaterialFactory.hpp"
-#include "Factory/IPrimitiveFactory.hpp"
-#include "Factory/ILightFactory.hpp"
+#include "Factory/Materials/IMaterialFactory.hpp"
+#include "Factory/Primitives/IPrimitiveFactory.hpp"
+#include "Factory/Lights/ILightFactory.hpp"
 
 namespace Parser {
 

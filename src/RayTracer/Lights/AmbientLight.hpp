@@ -6,7 +6,7 @@
 */
 
 #pragma once
-#include "../ILight.hpp"
+#include "ILight.hpp"
 
 namespace RayTracer {
 
@@ -17,9 +17,10 @@ namespace RayTracer {
         AmbientLight(double intensity);
 
         Math::Color computeLight(
-            const Math::Point3D &hitPoint,
+            const Math::Point3D  &hitPoint,
             const Math::Vector3D &normal,
-            const IMaterial &material
+            const IMaterial      &material,
+            const Math::Vector3D &viewDir
         ) const override;
 
         bool castsShadow() const override { return false; }

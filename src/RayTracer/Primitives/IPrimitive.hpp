@@ -7,9 +7,9 @@
 
 #pragma once
 #include "Math.hpp"
-#include "Ray.hpp"
-#include "IMaterial.hpp"
-#include "AABB.hpp"
+#include "RayTracer/Ray.hpp"
+#include "RayTracer/Materials/IMaterial.hpp"
+#include "RayTracer/AABB.hpp"
 #include <optional>
 
 namespace RayTracer {

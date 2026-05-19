@@ -9,7 +9,7 @@
 #include <memory>
 #include <cmath>
 #include <numbers>
-#include "../RayTracer/IPrimitive.hpp"
+#include "../RayTracer/Primitives/IPrimitive.hpp"
 
 namespace RayTracer {
     class Rotation : public IPrimitive {

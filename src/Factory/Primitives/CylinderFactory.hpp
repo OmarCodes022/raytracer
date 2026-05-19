@@ -6,7 +6,7 @@
 */
 
 #pragma once
-#include "Factory/IPrimitiveFactory.hpp"
+#include "IPrimitiveFactory.hpp"
 
 namespace Factory {
 

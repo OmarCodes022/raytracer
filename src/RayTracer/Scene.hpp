@@ -9,8 +9,8 @@
 #include <vector>
 #include <memory>
 #include "Camera.hpp"
-#include "IPrimitive.hpp"
-#include "ILight.hpp"
+#include "Primitives/IPrimitive.hpp"
+#include "Lights/ILight.hpp"
 
 namespace RayTracer {
 

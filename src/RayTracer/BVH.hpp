@@ -6,7 +6,7 @@
 */
 
 #pragma once
-#include "IPrimitive.hpp"
+#include "Primitives/IPrimitive.hpp"
 #include <vector>
 #include <memory>
 

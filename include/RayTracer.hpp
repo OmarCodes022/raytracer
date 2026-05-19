@@ -6,9 +6,9 @@
 */
 
 #pragma once
-#include "../src/RayTracer/IPrimitive.hpp"
-#include "../src/RayTracer/ILight.hpp"
-#include "../src/RayTracer/IMaterial.hpp"
+#include "../src/RayTracer/Primitives/IPrimitive.hpp"
+#include "../src/RayTracer/Lights/ILight.hpp"
+#include "../src/RayTracer/Materials/IMaterial.hpp"
 #include "../src/RayTracer/Materials/FlatMaterial.hpp"
 #include "../src/RayTracer/Materials/MetalMaterial.hpp"
 #include "../src/RayTracer/Materials/CheckerMaterial.hpp"
@@ -26,7 +26,7 @@
 #include "../src/RayTracer/Lights/DirectionalLight.hpp"
 #include "../src/RayTracer/Scene.hpp"
 #include "../src/RayTracer/Renderer.hpp"
-#include "../src/Factory/IMaterialFactory.hpp"
-#include "../src/Factory/IPrimitiveFactory.hpp"
-#include "../src/Factory/ILightFactory.hpp"
+#include "../src/Factory/Materials/IMaterialFactory.hpp"
+#include "../src/Factory/Primitives/IPrimitiveFactory.hpp"
+#include "../src/Factory/Lights/ILightFactory.hpp"
 #include "../src/Transformation/Rotation.hpp"

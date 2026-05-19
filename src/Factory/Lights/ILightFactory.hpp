@@ -8,7 +8,7 @@
 #pragma once
 #include <memory>
 #include <libconfig.h++>
-#include "RayTracer/ILight.hpp"
+#include "RayTracer/Lights/ILight.hpp"
 
 namespace Factory {
 

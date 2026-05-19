@@ -6,7 +6,7 @@
 */
 
 #include "GlassMaterial.hpp"
-#include "../IPrimitive.hpp"
+#include "RayTracer/Primitives/IPrimitive.hpp"
 #include "../../Math/Random.hpp"
 #include <cmath>
 

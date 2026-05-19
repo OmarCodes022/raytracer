@@ -6,7 +6,7 @@
 */
 
 #pragma once
-#include "../IMaterial.hpp"
+#include "IMaterial.hpp"
 
 namespace RayTracer {
 

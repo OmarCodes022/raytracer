@@ -6,7 +6,7 @@
 */
 
 #pragma once
-#include "../IPrimitive.hpp"
+#include "IPrimitive.hpp"
 #include <memory>
 
 namespace RayTracer {

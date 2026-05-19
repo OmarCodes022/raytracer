@@ -8,8 +8,10 @@
 #include "GlossyMaterial.hpp"
 
 RayTracer::GlossyMaterial::GlossyMaterial(
-    const Math::Color &color, double reflectivity, double ambient, double diffuse)
-    : _color(color), _ambient(ambient), _diffuse(diffuse), _reflectivity(reflectivity)
+    const Math::Color &color, double reflectivity,
+    double ambient, double diffuse, double specular, double shininess)
+    : _color(color), _ambient(ambient), _diffuse(diffuse),
+      _reflectivity(reflectivity), _specular(specular), _shininess(shininess)
 {
 }
 
@@ -24,5 +26,5 @@ double RayTracer::GlossyMaterial::getReflectivity() const { return _reflectivity
 
 std::unique_ptr<RayTracer::IMaterial> RayTracer::GlossyMaterial::clone() const
 {
-    return std::make_unique<GlossyMaterial>(_color, _reflectivity, _ambient, _diffuse);
+    return std::make_unique<GlossyMaterial>(_color, _reflectivity, _ambient, _diffuse, _specular, _shininess);
 }
