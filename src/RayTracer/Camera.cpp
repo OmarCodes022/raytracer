@@ -81,13 +81,6 @@ void RayTracer::Camera::updateScreen()
     );
 }
 
-RayTracer::Ray RayTracer::Camera::rayForPixel(int i, int j) const
-{
-    double u = double(i) / (width - 1);
-    double v = double(j) / (height - 1);
-    return ray(u, v);
-}
-
 RayTracer::Ray RayTracer::Camera::ray(double u, double v) const
 {
     Math::Point3D target = screen.pointAt(u, v);

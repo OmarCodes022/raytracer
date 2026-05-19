@@ -15,6 +15,7 @@ RayTracer::Renderer::Renderer(const Scene &scene, int samples, int maxDepth, boo
 
 Math::Color RayTracer::Renderer::castRay(const Ray &ray, int depth, bool shadows) const
 {
+    // base case
     if (depth <= 0)
         return Math::Color(0, 0, 0);
 
@@ -25,6 +26,7 @@ Math::Color RayTracer::Renderer::castRay(const Ray &ray, int depth, bool shadows
             closest = hit;
     }
 
+    // Sky color (upward → blue) (downward → white)
     if (!closest) {
         double t = 0.5 * (ray.direction.normalize().y + 1.0);
         return Math::Color(1, 1, 1) * (1.0 - t) + Math::Color(0.5, 0.7, 1.0) * t;
@@ -34,7 +36,7 @@ Math::Color RayTracer::Renderer::castRay(const Ray &ray, int depth, bool shadows
     for (const auto &light : _scene.lights) {
         if (shadows && light->castsShadow()) {
             Math::Vector3D shadowDir = light->shadowDirection(closest->point);
-            Ray shadowRay(closest->point + closest->normal * 1e-4, shadowDir);
+            Ray shadowRay(closest->point + (closest->normal * 1e-4), shadowDir); // tiny offset with the closest->normal * 1e-4 to not have instant collisions
             bool inShadow = false;
             for (const auto &prim : _scene.primitives) {
                 auto hit = prim->hits(shadowRay);
@@ -51,7 +53,7 @@ Math::Color RayTracer::Renderer::castRay(const Ray &ray, int depth, bool shadows
     }
 
     auto sr = closest->material->scatter(ray, *closest);
-    if (!sr)
+    if (!sr) //absorbs
         return direct;
 
     Math::Color indirect = sr->color * castRay(sr->scattered, depth - 1, shadows);
@@ -66,7 +68,7 @@ void RayTracer::Renderer::renderWithCamera(
         for (int i = 0; i < cam.width; i++) {
             Math::Color acc(0, 0, 0);
             for (int s = 0; s < samples; s++) {
-                double u = (i + Math::randomDouble()) / (cam.width - 1);
+                double u = (i + Math::randomDouble()) / (cam.width - 1); //jitter
                 double v = (j + Math::randomDouble()) / (cam.height - 1);
                 acc += castRay(cam.ray(u, v), depth, shadows);
             }

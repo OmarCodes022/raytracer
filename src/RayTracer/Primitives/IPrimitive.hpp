@@ -14,7 +14,7 @@
 namespace RayTracer {
 
     struct HitRecord {
-        double t;
+        double t; // distance
         Math::Point3D point;
         Math::Vector3D normal;
         const IMaterial *material; // non-owning, primitive owns the material

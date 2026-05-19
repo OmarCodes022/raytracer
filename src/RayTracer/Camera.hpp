@@ -34,6 +34,5 @@ namespace RayTracer {
         void updateScreen();
 
         Ray ray(double u, double v) const;
-        Ray rayForPixel(int i, int j) const;
     };
 }
