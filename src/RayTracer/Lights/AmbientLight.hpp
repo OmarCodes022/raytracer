@@ -6,7 +6,7 @@
 */
 
 #pragma once
-#include "../ILight.hpp"
+#include "ILight.hpp"
 
 namespace RayTracer {
 

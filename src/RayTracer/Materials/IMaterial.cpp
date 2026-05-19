@@ -6,8 +6,8 @@
 */
 
 #include "IMaterial.hpp"
-#include "IPrimitive.hpp"
-#include "../Math/Random.hpp"
+#include "RayTracer/Primitives/IPrimitive.hpp"
+#include "Math/Random.hpp"
 
 
 std::optional<RayTracer::ScatterRecord> RayTracer::IMaterial::scatter(

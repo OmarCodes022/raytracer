@@ -7,7 +7,7 @@
 
 #pragma once
 #include "Math.hpp"
-#include "Ray.hpp"
+#include "RayTracer/Ray.hpp"
 #include <optional>
 
 namespace RayTracer {

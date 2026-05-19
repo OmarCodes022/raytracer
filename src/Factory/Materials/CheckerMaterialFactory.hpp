@@ -6,7 +6,7 @@
 */
 
 #pragma once
-#include "Factory/IMaterialFactory.hpp"
+#include "IMaterialFactory.hpp"
 
 namespace Factory {
 

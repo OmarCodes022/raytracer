@@ -6,8 +6,8 @@
 */
 
 #pragma once
-#include "RayTracer/IPrimitive.hpp"
-#include "RayTracer/IMaterial.hpp"
+#include "RayTracer/Primitives/IPrimitive.hpp"
+#include "RayTracer/Materials/IMaterial.hpp"
 #include <vector>
 #include <memory>
 #include <string>

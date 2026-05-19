@@ -7,7 +7,7 @@
 
 #pragma once
 #include <memory>
-#include "../RayTracer/IPrimitive.hpp"
+#include "../RayTracer/Primitives/IPrimitive.hpp"
 
 namespace RayTracer {
     class Translation : public IPrimitive {
