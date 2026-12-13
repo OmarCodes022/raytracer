@@ -1,49 +1,58 @@
 # Raytracer
 
-A path tracing engine that renders 3D scenes to PPM format.
+**A physically based path tracer in modern C++: glass, metal, procedural textures and OBJ meshes, rendered from plain-text scene files.**
 
-## Build
+![Materials showcase](docs/renders/demo_materials.png)
 
-```sh
-make
-```
+## Gallery
 
-## Usage
-
-```sh
-./raytracer <scene_file>
-./raytracer --help
-```
-
-Output is written to stdout - redirect to save:
-
-```sh
-./raytracer scenes/demo_materials.cfg > out.ppm
-```
-
-A low-quality `preview.ppm` is written to disk automatically before the full render starts.
+| | |
+|---|---|
+| ![Refraction](docs/renders/showcase_refraction.png) | ![Reflections](docs/renders/showcase_reflections.png) |
+| **Glass**: refraction with Schlick's Fresnel approximation | **Metal**: mirror reflections with Phong highlights |
+| ![OBJ mesh](docs/renders/demo_cat.png) | ![Textures](docs/renders/showcase_textures.png) |
+| **Meshes**: any OBJ model, here a cat | **Procedural textures**: checker and Perlin noise |
+| ![High quality mesh](docs/renders/showcase_mesh_hq.png) | ![Primitives](docs/renders/demo_primitives.png) |
+| High-sample mesh render | Every primitive type |
 
 ## Features
 
-- Path tracing with multisampling and configurable max bounce depth
-- **Primitives:** spheres, planes, cylinders, cones, triangles, OBJ mesh files
-- **Materials:** flat (matte), metal (mirror + specular), glossy (partial reflector + specular), glass (refraction + Schlick), checker (procedural checkerboard), perlin (procedural noise)
-- **Phong specular highlights** on metal and glossy materials
-- **Lights:** directional (hard shadows), ambient
-- **Transformations:** rotation and translation on any primitive or mesh group
-- **Scene imports:** a scene file can include other scene files as reusable subscenes
-- **Preview renderer:** automatic 1/4-resolution shadow-free preview written to `preview.ppm`
-- Scene files in [libconfig++](http://hyperrealm.github.io/libconfig/) format
+- **Path tracing** with multisampling and a configurable maximum bounce depth.
+- **Primitives**: spheres, planes, cylinders, cones, triangles and OBJ meshes.
+- **Materials**: matte, metal (mirror + specular), glossy (partial reflector), glass (refraction + Schlick), checker and Perlin noise.
+- **Phong specular highlights** on metal and glossy surfaces.
+- **Lights**: directional with hard shadows, and ambient.
+- **Transformations**: rotate and translate any primitive or mesh group.
+- **Composable scenes**: a scene file can import other scene files as reusable sub-scenes.
+- **Instant preview**: a quarter-resolution, shadow-free `preview.ppm` is written before the full render starts.
+- Object-oriented design with interfaces for primitives, materials and lights, so new ones plug in without touching the renderer.
 
-## Scene format
+## Quickstart
 
-See [`docs/scene_format.md`](docs/scene_format.md) for the full reference.
+Requires a C++ compiler, `make` and [libconfig++](http://hyperrealm.github.io/libconfig/) (`brew install libconfig` on macOS, `apt install libconfig++-dev` on Debian/Ubuntu).
 
-## Demo scenes
+```sh
+make
+./raytracer scenes/demo_materials.cfg > out.ppm
+./raytracer --help
+```
 
-| File | Description |
+The image is written to stdout in PPM format, so redirect it to a file.
+
+## Scene files
+
+Scenes are plain-text [libconfig](http://hyperrealm.github.io/libconfig/) files: a camera, a list of primitives with their materials, and lights. Full reference: [`docs/scene_format.md`](docs/scene_format.md).
+
+Ready-to-render examples live in [`scenes/`](scenes/):
+
+| File | Shows |
 |---|---|
-| `scenes/demo_primitives.cfg` | All primitive types |
-| `scenes/demo_materials.cfg` | All material types side by side |
-| `scenes/demo_cat.cfg` | OBJ mesh render (cat model) |
-| `scenes/demo_rotation.cfg` | Rotation and translation examples |
+| `demo_primitives.cfg` | All primitive types |
+| `demo_materials.cfg` | All materials side by side |
+| `demo_cat.cfg` | OBJ mesh render |
+| `demo_rotation.cfg` | Rotation and translation |
+| `showcase_*.cfg` | One scene per feature: refraction, reflections, shadows, textures, imports and more |
+
+## Team
+
+Built by [Omar Ahmed](https://github.com/OmarCodes022) with Marianne and Aurélien Poirot.
