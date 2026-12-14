@@ -1,8 +1,17 @@
-# Raytracer
+<div align="center">
+
+# ✨ Raytracer
 
 **A physically based path tracer in modern C++: glass, metal, procedural textures and OBJ meshes, rendered from plain-text scene files.**
 
+![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?logo=cplusplus&logoColor=white)
+![Build](https://img.shields.io/badge/build-make-427819)
+![From scratch](https://img.shields.io/badge/renderer-from_scratch-ff6b35)
+![Output](https://img.shields.io/badge/output-PPM-6b7280)
+
 ![Materials showcase](docs/renders/demo_materials.png)
+
+</div>
 
 ## Gallery
 
